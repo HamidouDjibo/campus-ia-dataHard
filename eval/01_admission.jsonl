@@ -1,0 +1,4 @@
+
+{"id":"Q001","question":"Comment intégrer l'UFHB après le BAC ?","intention":"ADMISSION","reponse_ref":"Après l'obtention du BAC, l'admission dépend de l'orientation, de la filière et des procédures officielles applicables.","chunks_justificatifs":["UFHB_ADMISSION_001"],"type":"procedure","auteur":"membre"}
+{"id":"Q002","question":"Peut-on intégrer un Master après un BTS ?","intention":"EQUIVALENCE","reponse_ref":"L'accès dépend de la reconnaissance du diplôme, des équivalences et des conditions d'admission de la formation visée.","chunks_justificatifs":["UFHB_EQUIVALENCE_001"],"type":"procedure","auteur":"membre"}
+{"id":"Q003","question":"Comment faire une réorientation à l'UFHB ?","intention":"REORIENTATION","reponse_ref":"La réorientation dépend des procédures administratives et des conditions d'accès à la filière souhaitée.","chunks_justificatifs":["UFHB_REORIENTATION_001"],"type":"procedure","auteur":"membre"}
