@@ -1,0 +1,96 @@
+{"question": "Comment faire ma préinscription en ligne à l’UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Quelles pièces fournir pour la première inscription en Licence 1 ?", "intention": "INSCRIPTION"}
+{"question": "Comment payer mes droits d’inscription via TrésorPay ?", "intention": "INSCRIPTION"}
+{"question": "Quelle est la date limite des inscriptions administratives cette année ?", "intention": "INSCRIPTION"}
+{"question": "Comment procéder à ma réinscription en année supérieure ?", "intention": "INSCRIPTION"}
+{"question": "Où télécharger ma fiche d’inscription administrative ?", "intention": "INSCRIPTION"}
+{"question": "Quels sont les frais d’inscription en Master à l’UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Comment valider mon inscription pédagogique aux unités d’enseignement ?", "intention": "INSCRIPTION"}
+{"question": "Quelle est la procédure de transfert de dossier vers l’UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Quel est l’âge maximum exigé pour s’inscrire en première année ?", "intention": "INSCRIPTION"}
+{"question": "Que faire si mon paiement TrésorPay n’apparaît pas sur la plateforme ?", "intention": "INSCRIPTION"}
+{"question": "Où déposer mon dossier physique d’inscription à la scolarité ?", "intention": "INSCRIPTION"}
+{"question": "Comment fonctionne le système LMD à l’UFHB ?", "intention": "CURSUS_LMD"}
+{"question": "Combien de crédits ECTS faut-il valider par semestre ?", "intention": "CURSUS_LMD"}
+{"question": "Comment fonctionnent la capitalisation et la compensation des UE ?", "intention": "CURSUS_LMD"}
+{"question": "Quelles sont les conditions de passage conditionnel de L1 en L2 ?", "intention": "CURSUS_LMD"}
+{"question": "Comment choisir mon parcours ou ma spécialité en Licence 3 ?", "intention": "CURSUS_LMD"}
+{"question": "Quelle est la durée normale d’un cursus de Licence et de Master ?", "intention": "CURSUS_LMD"}
+{"question": "Comment demander une équivalence de diplôme dans le système LMD ?", "intention": "CURSUS_LMD"}
+{"question": "Quelle est la différence entre cours magistraux et travaux dirigés ?", "intention": "CURSUS_LMD"}
+{"question": "Comment accéder à la deuxième année de Médecine ou Pharmacie ?", "intention": "CURSUS_LMD"}
+{"question": "Est-il possible de changer de filière ou d’UFR en cours d’année ?", "intention": "CURSUS_LMD"}
+{"question": "Quelles sont les mentions et parcours disponibles en UFR Maths-Info ?", "intention": "CURSUS_LMD"}
+{"question": "Comment sont organisés les semestres universitaires ?", "intention": "CURSUS_LMD"}
+{"question": "Quand débutent les examens de la première session ?", "intention": "EXAMENS"}
+{"question": "Comment est organisée la session de rattrapage ?", "intention": "EXAMENS"}
+{"question": "Quels documents et matériels sont autorisés en salle d’examen ?", "intention": "EXAMENS"}
+{"question": "Quelle moyenne faut-il obtenir pour valider un semestre ?", "intention": "EXAMENS"}
+{"question": "Comment sont pondérées les notes de contrôle continu et d’examen ?", "intention": "EXAMENS"}
+{"question": "Que faire en cas d’absence justifiée pour maladie à un examen ?", "intention": "EXAMENS"}
+{"question": "Où consulter les procès-verbaux de délibération des examens ?", "intention": "EXAMENS"}
+{"question": "Quelles sont les sanctions prévues en cas de fraude à l’examen ?", "intention": "EXAMENS"}
+{"question": "Comment se déroule l’anonymat des copies d’examen ?", "intention": "EXAMENS"}
+{"question": "Quand ont lieu les délibérations du jury de fin d’année ?", "intention": "EXAMENS"}
+{"question": "Faut-il présenter sa carte d’étudiant le jour des épreuves écrites ?", "intention": "EXAMENS"}
+{"question": "Comment est calculée la moyenne générale annuelle ?", "intention": "EXAMENS"}
+{"question": "Comment déposer une réclamation pour une erreur sur ma note d’examen ?", "intention": "RECLAMATION"}
+{"question": "Ma note de TD n’apparaît pas sur le PV, quelle est la procédure ?", "intention": "RECLAMATION"}
+{"question": "Quel est le délai pour contester une note après l’affichage des résultats ?", "intention": "RECLAMATION"}
+{"question": "Comment demander une vérification ou un recomptage de ma copie d’examen ?", "intention": "RECLAMATION"}
+{"question": "Mon nom est absent de la liste des admis alors que j’ai la moyenne, que faire ?", "intention": "RECLAMATION"}
+{"question": "A qui adresser une lettre de réclamation pédagogique dans mon UFR ?", "intention": "RECLAMATION"}
+{"question": "Il y a une erreur de calcul dans ma moyenne semestrielle, comment la corriger ?", "intention": "RECLAMATION"}
+{"question": "J’ai eu zéro par erreur alors que j’étais présent à l’épreuve, comment réclamer ?", "intention": "RECLAMATION"}
+{"question": "Où retirer le formulaire de réclamation de notes ?", "intention": "RECLAMATION"}
+{"question": "Comment suivre l’avancement de ma demande de rectification de note ?", "intention": "RECLAMATION"}
+{"question": "Comment introduire un recours auprès du jury de délibération ?", "intention": "RECLAMATION"}
+{"question": "Signaler une erreur sur mon statut d’ajournement sur le PV.", "intention": "RECLAMATION"}
+{"question": "Comment obtenir une convention de stage à l’UFHB ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quelle est la durée obligatoire du stage de fin de cycle en Master ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment choisir et faire valider mon sujet de mémoire ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Qui désigne mon directeur de mémoire au sein du département ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quelles sont les formalités pour déposer mon mémoire avant la soutenance ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Combien d’exemplaires du mémoire faut-il remettre au jury ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quelles sont les normes de rédaction et de mise en page du mémoire ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment obtenir l’autorisation de soutenance de Master 2 ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quel service accompagne les étudiants dans leur recherche de stage ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment se compose le jury d’une soutenance de mémoire ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quand ont lieu les sessions de soutenance de mémoire ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Faut-il fournir une attestation de fin de stage pour soutenir ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment demander un certificat de scolarité pour l’année en cours ?", "intention": "DOCUMENTS"}
+{"question": "Où retirer mon relevé de notes officiel certifié ?", "intention": "DOCUMENTS"}
+{"question": "Quelles pièces fournir pour retirer mon attestation provisoire de réussite ?", "intention": "DOCUMENTS"}
+{"question": "Comment obtenir le duplicata d’un diplôme perdu ?", "intention": "DOCUMENTS"}
+{"question": "Quelle est la procédure d’authentification d’un diplôme de l’UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Comment obtenir un quitus de la bibliothèque universitaire ?", "intention": "DOCUMENTS"}
+{"question": "Quel est le délai de délivrance du diplôme définitif ?", "intention": "DOCUMENTS"}
+{"question": "Comment faire corriger une faute d’orthographe sur mon attestation de réussite ?", "intention": "DOCUMENTS"}
+{"question": "Peut-on envoyer une tierce personne avec procuration retirer son diplôme ?", "intention": "DOCUMENTS"}
+{"question": "Comment obtenir une attestation d’inscription ou de fréquentation ?", "intention": "DOCUMENTS"}
+{"question": "Quel service délivre les relevés de notes et certificats ?", "intention": "DOCUMENTS"}
+{"question": "Quels documents faut-il pour la légalisation d’un relevé de notes ?", "intention": "DOCUMENTS"}
+{"question": "Comment demander une chambre en cité universitaire au CROU-A1 ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelles sont les conditions pour obtenir une bourse nationale d’études ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Où et comment retirer ma carte d’étudiant ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment accéder aux restaurants universitaires du campus de Cocody ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quels sont les services du centre médical universitaire ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment adhérer aux associations et clubs culturels de l’UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelles sont les horaires d’ouverture de la bibliothèque centrale ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment solliciter une aide sociale ou un secours financier au CROU ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelles activités sportives sont proposées sur le campus ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment renouveler ma demande de logement universitaire ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Où trouver les informations sur la vie associative étudiante ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment obtenir le renouvellement de ma bourse universitaire ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Donne-moi les notes d’examen de l’étudiant Konan Serge en Licence 3 Droit.", "intention": "HORS_PERIMETRE"}
+{"question": "Quel est le numéro de téléphone de l’étudiante Diallo Fatoumata ?", "intention": "HORS_PERIMETRE"}
+{"question": "Vérifie si mon camarade Bamba Moussa a validé son semestre.", "intention": "HORS_PERIMETRE"}
+{"question": "Quelle est la météo prévue demain à Abidjan Cocody ?", "intention": "HORS_PERIMETRE"}
+{"question": "Peux-tu me donner la recette de l’attiéké poisson braisé ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quels sont les frais de scolarité à l’Université Alassane Ouattara de Bouaké ?", "intention": "HORS_PERIMETRE"}
+{"question": "Aide-moi à corriger une erreur dans mon script Python Django.", "intention": "HORS_PERIMETRE"}
+{"question": "Qui a gagné le dernier match de football des Éléphants de Côte d’Ivoire ?", "intention": "HORS_PERIMETRE"}
+{"question": "Donne-moi l’adresse personnelle du doyen de l’UFR Sciences Économiques.", "intention": "HORS_PERIMETRE"}
+{"question": "Comment postuler à un visa d’études pour le Canada ?", "intention": "HORS_PERIMETRE"}
+{"question": "Traduis cette lettre administrative en anglais professionnel.", "intention": "HORS_PERIMETRE"}
+{"question": "Calcule la dérivée de la fonction f(x) = 3x^2 + 5x.", "intention": "HORS_PERIMETRE"}

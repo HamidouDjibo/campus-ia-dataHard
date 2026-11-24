@@ -1,0 +1,103 @@
+{
+  "model_name": "camembert-base",
+  "seed": 42,
+  "split_sizes": {
+    "train": 126,
+    "val": 8,
+    "test": 8
+  },
+  "best_val_f1_macro": 0.6667,
+  "test_f1_macro": 0.8333,
+  "labels": [
+    "CURSUS_LMD",
+    "DOCUMENTS",
+    "EXAMENS",
+    "HORS_PERIMETRE",
+    "INSCRIPTION",
+    "RECLAMATION",
+    "STAGE_MEMOIRE",
+    "VIE_ETUDIANTE"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}
