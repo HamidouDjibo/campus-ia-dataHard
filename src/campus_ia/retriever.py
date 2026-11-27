@@ -1,9 +1,11 @@
 import os
 os.environ.setdefault("GIT_PYTHON_REFRESH", "quiet")
 
+import hashlib
 import json
 import re
 import unicodedata
+from datetime import datetime, timezone
 from pathlib import Path
 
 import mlflow
@@ -20,7 +22,7 @@ DENSE_WEIGHT = 0.40
 FR_STOPWORDS = {
     "le", "la", "les", "de", "du", "des", "un", "une", "et", "ou", "en", "au", "aux",
     "est", "sont", "dans", "pour", "par", "sur", "avec", "sans", "sous", "vers",
-    "qui", "que", "quoi", "dont", "ou", "quel", "quelle", "quels", "quelles",
+    "qui", "que", "quoi", "dont", "quel", "quelle", "quels", "quelles",
     "comment", "combien", "pourquoi", "quand", "ce", "cet", "cette", "ces",
     "son", "sa", "ses", "leur", "leurs", "il", "elle", "ils", "elles", "on",
     "se", "ne", "pas", "plus", "tout", "tous", "toute", "toutes",
@@ -44,6 +46,15 @@ def tokenize_fr(text: str) -> list[str]:
     return filtered if filtered else tokens
 
 
+def compute_sha256(file_path: Path) -> str:
+    """Calcule l'empreinte SHA-256 d'un fichier pour vérifier l'intégrité de l'index."""
+    h = hashlib.sha256()
+    with file_path.open("rb") as f:
+        for block in iter(lambda: f.read(65536), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 class HybridRetriever:
     """Moteur de recherche hybride combinant BM25 (lexical) et Embeddings denses via RRF pondéré."""
 
@@ -56,20 +67,58 @@ class HybridRetriever:
         self.chunks_path = chunks_path
         self.index_dir = index_dir
         self.model_name = model_name
-        self.encoder = SentenceTransformer(model_name)
+        self._encoder: SentenceTransformer | None = None
 
         self.chunks: list[dict] = []
         self.bm25: BM25Okapi | None = None
         self.embeddings: np.ndarray | None = None
+        self.manifest: dict = {}
+
+    def _get_encoder(self) -> SentenceTransformer:
+        """Charge le modèle d'embeddings de manière paresseuse (uniquement si nécessaire)."""
+        if self._encoder is None:
+            self._encoder = SentenceTransformer(self.model_name)
+        return self._encoder
+
+    def _get_model_revision(self) -> str:
+        """Récupère l'identifiant de révision du modèle Hugging Face chargé."""
+        encoder = self._get_encoder()
+        try:
+            first_module = encoder[0]
+            cfg = getattr(first_module.auto_model, "config", None)
+            commit_hash = getattr(cfg, "_commit_hash", None)
+            if commit_hash:
+                return str(commit_hash)
+        except Exception:
+            pass
+        return "local-cache"
 
     def build_or_load_index(self, force_rebuild: bool = False) -> None:
-        """Charge l'index depuis data/index/ s'il existe, sinon le construit et le sauvegarde."""
+        """Charge l'index depuis data/index/ s'il est valide et à jour, sinon le reconstruit."""
         meta_file = self.index_dir / "chunks_meta.json"
         emb_file = self.index_dir / "dense_embeddings.npy"
+        manifest_file = self.index_dir / "index_manifest.json"
+
+        current_sha = compute_sha256(self.chunks_path) if self.chunks_path.exists() else None
 
         if not force_rebuild and meta_file.exists() and emb_file.exists():
             self.chunks = json.loads(meta_file.read_text(encoding="utf-8"))
             self.embeddings = np.load(emb_file)
+
+            if self.embeddings.ndim != 2 or len(self.chunks) != self.embeddings.shape[0]:
+                raise ValueError(
+                    f"Incohérence d'index : {len(self.chunks)} segments dans chunks_meta.json "
+                    f"mais shape {self.embeddings.shape} dans dense_embeddings.npy."
+                )
+
+            if manifest_file.exists():
+                self.manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+                expected_sha = self.manifest.get("chunks_sha256")
+                if current_sha and expected_sha and current_sha != expected_sha:
+                    print("Attention : chunks.jsonl a changé depuis la construction de l'index ; reconstruction...")
+                    self.build_or_load_index(force_rebuild=True)
+                    return
+
             tokenized_corpus = [
                 tokenize_fr(f"{c.get('section', '')} {c['text']}")
                 for c in self.chunks
@@ -93,21 +142,34 @@ class HybridRetriever:
         self.bm25 = BM25Okapi(tokenized_corpus)
 
         # 2. Indexation vectorielle Dense (préfixe 'passage: ' requis par E5)
+        encoder = self._get_encoder()
         passages = [
             f"passage: {c.get('section', '')} : {c['text']}"
             for c in self.chunks
         ]
-        self.embeddings = self.encoder.encode(
+        self.embeddings = encoder.encode(
             passages,
             normalize_embeddings=True,
             show_progress_bar=False,
         )
 
-        # 3. Persistance sur disque
+        # 3. Persistance sur disque + manifeste de reproductibilité
         self.index_dir.mkdir(parents=True, exist_ok=True)
         meta_file.write_text(json.dumps(self.chunks, ensure_ascii=False, indent=2), encoding="utf-8")
         np.save(emb_file, self.embeddings)
-        print(f"Index sauvegardé dans {self.index_dir} (shape embeddings={self.embeddings.shape}).")
+
+        self.manifest = {
+            "embedding_model": self.model_name,
+            "model_revision": self._get_model_revision(),
+            "num_chunks": len(self.chunks),
+            "embedding_dim": int(self.embeddings.shape[1]),
+            "rrf_config": {"k": RRF_K, "bm25_weight": BM25_WEIGHT, "dense_weight": DENSE_WEIGHT},
+            "built_at_utc": datetime.now(timezone.utc).isoformat(),
+            "chunks_source": str(self.chunks_path.as_posix()),
+            "chunks_sha256": current_sha,
+        }
+        manifest_file.write_text(json.dumps(self.manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Index et manifeste sauvegardés dans {self.index_dir} (shape embeddings={self.embeddings.shape}).")
 
     def _rank_bm25(self, query: str) -> list[tuple[int, float]]:
         """Retourne les indices des chunks triés par score BM25 décroissant."""
@@ -119,7 +181,8 @@ class HybridRetriever:
     def _rank_dense(self, query: str) -> list[tuple[int, float]]:
         """Retourne les indices des chunks triés par similarité cosinus décroissante."""
         assert self.embeddings is not None, "L'index doit être chargé avant la recherche."
-        q_vec = self.encoder.encode(
+        encoder = self._get_encoder()
+        q_vec = encoder.encode(
             [f"query: {query}"],
             normalize_embeddings=True,
             show_progress_bar=False,
@@ -139,22 +202,25 @@ class HybridRetriever:
         Recherche les top_k segments les plus pertinents.
         Modes supportés : 'bm25', 'dense', 'hybrid' (fusion RRF pondérée).
         """
-        bm25_ranked = self._rank_bm25(query)
-        dense_ranked = self._rank_dense(query)
+        if mode not in ("bm25", "dense", "hybrid"):
+            raise ValueError(f"Mode inconnu : {mode}. Utiliser 'bm25', 'dense' ou 'hybrid'.")
+
+        if not query or not query.strip() or top_k <= 0:
+            return []
 
         if mode == "bm25":
-            ordered = bm25_ranked
+            ordered = self._rank_bm25(query)
         elif mode == "dense":
-            ordered = dense_ranked
-        elif mode == "hybrid":
+            ordered = self._rank_dense(query)
+        else:
+            bm25_ranked = self._rank_bm25(query)
+            dense_ranked = self._rank_dense(query)
             rrf_scores: dict[int, float] = {}
             for rank, (idx, _) in enumerate(bm25_ranked, start=1):
                 rrf_scores[idx] = rrf_scores.get(idx, 0.0) + BM25_WEIGHT / (RRF_K + rank)
             for rank, (idx, _) in enumerate(dense_ranked, start=1):
                 rrf_scores[idx] = rrf_scores.get(idx, 0.0) + DENSE_WEIGHT / (RRF_K + rank)
             ordered = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
-        else:
-            raise ValueError(f"Mode inconnu : {mode}. Utiliser 'bm25', 'dense' ou 'hybrid'.")
 
         if domaine_filter:
             ordered = [
@@ -278,15 +344,3 @@ if __name__ == "__main__":
     retriever = HybridRetriever()
     retriever.build_or_load_index(force_rebuild=True)
     evaluate_retrieval(retriever)
-
-    sample_query = "Où se trouve le SSIP et comment obtenir une convention de stage ?"
-    print(f"\n=== TEST REQUÊTE HYBRIDE : '{sample_query}' ===")
-    for hit in retriever.search(sample_query, top_k=3, mode="hybrid"):
-        pages_lbl = (
-            f"p.{hit['page_start']}"
-            if hit["page_start"] == hit["page_end"]
-            else f"p.{hit['page_start']}-{hit['page_end']}"
-        )
-        print(
-            f"  #{hit['rank']} [{hit['chunk_id']}] ({pages_lbl}, domaine={hit['domaine']}, score={hit['score']}) -> {hit['section']}"
-        )
