@@ -1,4 +1,4 @@
-doc_id,fichier,titre,emetteur,date_effet,origine_url,date_collecte,statut_diffusion
-DECRET-ORG-2023,decret_aof_ufhb.pdf,"Décret n° 2023-613 portant attributions, organisation et fonctionnement de l'Université Félix Houphouët-Boigny",Présidence de la République,2023-06-15,https://univ-fhb.edu.ci/,2026-11-23,public
-PRES-INST-UFHB,PresentationinstitutionnelleUFHB.pdf,Présentation institutionnelle et offres de formation de l'Université Félix Houphouët-Boigny,Université Félix Houphouët-Boigny,2023-09-01,https://univ-fhb.edu.ci/,2026-11-23,public
-PORTAIL-UFHB-2026,portail_officiel_ufhb.pdf,"Guide institutionnel, académique et administratif de l'UFHB",Université Félix Houphouët-Boigny,2026-01-01,https://univ-fhb.edu.ci/,2026-11-26,public
+doc_id,fichier,titre,emetteur,date_effet,origine_url,date_collecte,statut_diffusion,sha256
+DECRET-ORG-2023,decret_aof_ufhb.pdf,"Décret n° 2023-613 portant attributions, organisation et fonctionnement de l'Université Félix Houphouët-Boigny",Présidence de la République,2023-06-15,https://univ-fhb.edu.ci/,2026-11-23,public,N/A
+PRES-INST-UFHB,PresentationinstitutionnelleUFHB.pdf,Présentation institutionnelle et offres de formation de l'Université Félix Houphouët-Boigny,Université Félix Houphouët-Boigny,2023-09-01,https://univ-fhb.edu.ci/,2026-11-23,public,N/A
+PORTAIL-UFHB-2026,portail_officiel_ufhb.pdf,"Guide institutionnel, académique et administratif de l'UFHB",Université Félix Houphouët-Boigny,2026-01-01,https://univ-fhb.edu.ci/,2026-11-26,public,N/A

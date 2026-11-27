@@ -12,15 +12,18 @@ def test_tokenize_fr_removes_accents_and_stopwords():
     assert "ufhb" not in tokens
 
 
-def test_bm25_mode_is_lazy_and_does_not_load_dense_encoder():
+def test_bm25_works_without_preexisting_dense_index(tmp_path: Path):
+    """Vérifie que BM25 fonctionne sur un clone vierge (sans data/index) et sans charger E5."""
+    empty_index_dir = tmp_path / "fresh_index"
     retriever = HybridRetriever(
         chunks_path=Path("data/processed/chunks.jsonl"),
-        index_dir=Path("data/index"),
+        index_dir=empty_index_dir,
     )
-    retriever.build_or_load_index(force_rebuild=False)
+    retriever.build_or_load_index(force_rebuild=False, build_dense=False)
     hits = retriever.search("Service des Stages", top_k=3, mode="bm25")
     assert len(hits) == 3
     assert retriever._encoder is None
+    assert not empty_index_dir.exists()
 
 
 def test_hybrid_rrf_ranking_and_citation_metadata():
@@ -28,7 +31,7 @@ def test_hybrid_rrf_ranking_and_citation_metadata():
         chunks_path=Path("data/processed/chunks.jsonl"),
         index_dir=Path("data/index"),
     )
-    retriever.build_or_load_index(force_rebuild=False)
+    retriever.build_or_load_index(force_rebuild=False, build_dense=True)
     assert len(retriever.chunks) == 83
     assert retriever.manifest.get("num_chunks") == 83
     assert retriever.manifest.get("embedding_dim") == 384
@@ -46,13 +49,13 @@ def test_domain_filter_and_unknown_domain():
         chunks_path=Path("data/processed/chunks.jsonl"),
         index_dir=Path("data/index"),
     )
-    retriever.build_or_load_index(force_rebuild=False)
+    retriever.build_or_load_index(force_rebuild=False, build_dense=False)
 
-    filtered = retriever.search("formation", top_k=3, mode="hybrid", domaine_filter="offre_formation")
+    filtered = retriever.search("formation", top_k=3, mode="bm25", domaine_filter="offre_formation")
     assert len(filtered) > 0
     assert all(h["domaine"] == "offre_formation" for h in filtered)
 
-    empty_domain = retriever.search("formation", top_k=3, mode="hybrid", domaine_filter="domaine_inexistant")
+    empty_domain = retriever.search("formation", top_k=3, mode="bm25", domaine_filter="domaine_inexistant")
     assert empty_domain == []
 
 
@@ -61,20 +64,38 @@ def test_empty_query_and_invalid_mode():
         chunks_path=Path("data/processed/chunks.jsonl"),
         index_dir=Path("data/index"),
     )
-    retriever.build_or_load_index(force_rebuild=False)
+    retriever.build_or_load_index(force_rebuild=False, build_dense=False)
 
-    assert retriever.search("", top_k=5, mode="hybrid") == []
+    assert retriever.search("", top_k=5, mode="bm25") == []
     assert retriever.search("   ", top_k=5, mode="bm25") == []
     with pytest.raises(ValueError, match="Mode inconnu"):
         retriever.search("inscription", top_k=3, mode="invalid_mode")
 
 
-def test_index_shape_mismatch_raises_error(tmp_path: Path):
+def test_index_shape_and_manifest_validation(tmp_path: Path):
+    chunks_file = tmp_path / "chunks.jsonl"
+    chunks_file.write_text(json.dumps({"chunk_id": "C1", "text": "test", "section": "S1"}) + "\n", encoding="utf-8")
+
     meta_file = tmp_path / "chunks_meta.json"
     emb_file = tmp_path / "dense_embeddings.npy"
+    manifest_file = tmp_path / "index_manifest.json"
+
+    # 1. Incohérence de shape -> ValueError
     meta_file.write_text(json.dumps([{"chunk_id": "C1", "text": "test", "section": "S1"}]), encoding="utf-8")
     np.save(emb_file, np.zeros((3, 384), dtype=np.float32))
-
-    broken = HybridRetriever(chunks_path=tmp_path / "missing.jsonl", index_dir=tmp_path)
+    broken = HybridRetriever(chunks_path=chunks_file, index_dir=tmp_path)
     with pytest.raises(ValueError, match="Incohérence d'index"):
-        broken.build_or_load_index(force_rebuild=False)
+        broken.ensure_dense_index(force_rebuild=False)
+
+    # 2. Manifeste avec mauvais nom de modèle -> invalidation détectée
+    np.save(emb_file, np.zeros((1, 384), dtype=np.float32))
+    manifest_file.write_text(
+        json.dumps({
+            "embedding_model": "ancien-modele",
+            "num_chunks": 1,
+            "embedding_dim": 384,
+            "chunks_sha256": "invalid_sha",
+        }),
+        encoding="utf-8",
+    )
+    assert broken._validate_manifest(json.loads(manifest_file.read_text(encoding="utf-8")), np.zeros((1, 384)), "real_sha") is False

@@ -93,55 +93,71 @@ class HybridRetriever:
             pass
         return "local-cache"
 
-    def build_or_load_index(self, force_rebuild: bool = False) -> None:
-        """Charge l'index depuis data/index/ s'il est valide et à jour, sinon le reconstruit."""
-        meta_file = self.index_dir / "chunks_meta.json"
-        emb_file = self.index_dir / "dense_embeddings.npy"
-        manifest_file = self.index_dir / "index_manifest.json"
-
-        current_sha = compute_sha256(self.chunks_path) if self.chunks_path.exists() else None
-
-        if not force_rebuild and meta_file.exists() and emb_file.exists():
-            self.chunks = json.loads(meta_file.read_text(encoding="utf-8"))
-            self.embeddings = np.load(emb_file)
-
-            if self.embeddings.ndim != 2 or len(self.chunks) != self.embeddings.shape[0]:
-                raise ValueError(
-                    f"Incohérence d'index : {len(self.chunks)} segments dans chunks_meta.json "
-                    f"mais shape {self.embeddings.shape} dans dense_embeddings.npy."
-                )
-
-            if manifest_file.exists():
-                self.manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
-                expected_sha = self.manifest.get("chunks_sha256")
-                if current_sha and expected_sha and current_sha != expected_sha:
-                    print("Attention : chunks.jsonl a changé depuis la construction de l'index ; reconstruction...")
-                    self.build_or_load_index(force_rebuild=True)
-                    return
-
-            tokenized_corpus = [
-                tokenize_fr(f"{c.get('section', '')} {c['text']}")
-                for c in self.chunks
-            ]
-            self.bm25 = BM25Okapi(tokenized_corpus)
-            print(f"Index hybride chargé depuis {self.index_dir} ({len(self.chunks)} segments).")
-            return
+    def _load_chunks_and_bm25(self) -> None:
+        """Charge les segments et initialise l'index lexical BM25 sans charger E5."""
+        if not self.chunks_path.exists():
+            raise FileNotFoundError(f"Fichier de segments introuvable : {self.chunks_path}")
 
         self.chunks = [
             json.loads(line)
             for line in self.chunks_path.open("r", encoding="utf-8")
             if line.strip()
         ]
-        print(f"Construction de l'index hybride sur {len(self.chunks)} segments...")
-
-        # 1. Indexation lexicale BM25 (section + texte nettoyé)
         tokenized_corpus = [
             tokenize_fr(f"{c.get('section', '')} {c['text']}")
             for c in self.chunks
         ]
         self.bm25 = BM25Okapi(tokenized_corpus)
 
-        # 2. Indexation vectorielle Dense (préfixe 'passage: ' requis par E5)
+    def _validate_manifest(self, manifest: dict, embeddings: np.ndarray, current_sha: str) -> bool:
+        """Vérifie strictement que le manifeste correspond aux segments, vecteurs et modèle attendus."""
+        required_keys = {"embedding_model", "num_chunks", "embedding_dim", "chunks_sha256"}
+        if not required_keys.issubset(manifest.keys()):
+            return False
+        if manifest["embedding_model"] != self.model_name:
+            return False
+        if manifest["num_chunks"] != len(self.chunks) or embeddings.shape[0] != len(self.chunks):
+            return False
+        if embeddings.ndim != 2 or manifest["embedding_dim"] != embeddings.shape[1]:
+            return False
+        if manifest["chunks_sha256"] != current_sha:
+            return False
+        return True
+
+    def ensure_dense_index(self, force_rebuild: bool = False) -> None:
+        """Charge ou construit l'index vectoriel dense uniquement lorsqu'un mode dense/hybrid est requis."""
+        if not self.chunks:
+            self._load_chunks_and_bm25()
+
+        if self.embeddings is not None and not force_rebuild:
+            return
+
+        meta_file = self.index_dir / "chunks_meta.json"
+        emb_file = self.index_dir / "dense_embeddings.npy"
+        manifest_file = self.index_dir / "index_manifest.json"
+        current_sha = compute_sha256(self.chunks_path)
+
+        if not force_rebuild and meta_file.exists() and emb_file.exists():
+            saved_chunks = json.loads(meta_file.read_text(encoding="utf-8"))
+            embeddings = np.load(emb_file)
+
+            if embeddings.ndim != 2 or len(saved_chunks) != embeddings.shape[0] or len(saved_chunks) != len(self.chunks):
+                raise ValueError(
+                    f"Incohérence d'index : {len(saved_chunks)} segments dans chunks_meta.json "
+                    f"mais shape {embeddings.shape} dans dense_embeddings.npy."
+                )
+
+            if manifest_file.exists():
+                manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+                if self._validate_manifest(manifest, embeddings, current_sha):
+                    self.embeddings = embeddings
+                    self.manifest = manifest
+                    return
+                print("Manifeste d'index obsolète ou incompatible ; reconstruction de l'index dense...")
+            else:
+                print("Manifeste index_manifest.json absent ; reconstruction de l'index dense...")
+
+        print(f"Construction de l'index dense ({self.model_name}) sur {len(self.chunks)} segments...")
         encoder = self._get_encoder()
         passages = [
             f"passage: {c.get('section', '')} : {c['text']}"
@@ -153,7 +169,6 @@ class HybridRetriever:
             show_progress_bar=False,
         )
 
-        # 3. Persistance sur disque + manifeste de reproductibilité
         self.index_dir.mkdir(parents=True, exist_ok=True)
         meta_file.write_text(json.dumps(self.chunks, ensure_ascii=False, indent=2), encoding="utf-8")
         np.save(emb_file, self.embeddings)
@@ -171,16 +186,30 @@ class HybridRetriever:
         manifest_file.write_text(json.dumps(self.manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"Index et manifeste sauvegardés dans {self.index_dir} (shape embeddings={self.embeddings.shape}).")
 
+    def build_or_load_index(self, force_rebuild: bool = False, build_dense: bool = False) -> None:
+        """
+        Initialise toujours BM25 sans charger E5.
+        L'index dense n'est construit/chargé que si build_dense=True ou lors d'une recherche dense/hybrid.
+        """
+        self._load_chunks_and_bm25()
+        if build_dense:
+            self.ensure_dense_index(force_rebuild=force_rebuild)
+        else:
+            print(f"Index lexical BM25 prêt ({len(self.chunks)} segments, encodeur dense non chargé).")
+
     def _rank_bm25(self, query: str) -> list[tuple[int, float]]:
         """Retourne les indices des chunks triés par score BM25 décroissant."""
-        assert self.bm25 is not None, "L'index doit être chargé avant la recherche."
+        if self.bm25 is None:
+            self._load_chunks_and_bm25()
+        assert self.bm25 is not None
         scores = self.bm25.get_scores(tokenize_fr(query))
         ranked_indices = np.argsort(scores)[::-1]
         return [(int(idx), float(scores[idx])) for idx in ranked_indices]
 
     def _rank_dense(self, query: str) -> list[tuple[int, float]]:
         """Retourne les indices des chunks triés par similarité cosinus décroissante."""
-        assert self.embeddings is not None, "L'index doit être chargé avant la recherche."
+        self.ensure_dense_index(force_rebuild=False)
+        assert self.embeddings is not None
         encoder = self._get_encoder()
         q_vec = encoder.encode(
             [f"query: {query}"],
@@ -207,6 +236,9 @@ class HybridRetriever:
 
         if not query or not query.strip() or top_k <= 0:
             return []
+
+        if not self.chunks:
+            self._load_chunks_and_bm25()
 
         if mode == "bm25":
             ordered = self._rank_bm25(query)
@@ -342,5 +374,5 @@ def evaluate_retrieval(
 
 if __name__ == "__main__":
     retriever = HybridRetriever()
-    retriever.build_or_load_index(force_rebuild=True)
+    retriever.build_or_load_index(force_rebuild=True, build_dense=True)
     evaluate_retrieval(retriever)
