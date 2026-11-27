@@ -46,7 +46,6 @@
 {"question": "Comment suivre l’avancement de ma demande de rectification de note ?", "intention": "RECLAMATION"}
 {"question": "Comment introduire un recours auprès du jury de délibération ?", "intention": "RECLAMATION"}
 {"question": "Signaler une erreur sur mon statut d’ajournement sur le PV.", "intention": "RECLAMATION"}
-{"question": "Comment obtenir une convention de stage à l’UFHB ?", "intention": "STAGE_MEMOIRE"}
 {"question": "Quelle est la durée obligatoire du stage de fin de cycle en Master ?", "intention": "STAGE_MEMOIRE"}
 {"question": "Comment choisir et faire valider mon sujet de mémoire ?", "intention": "STAGE_MEMOIRE"}
 {"question": "Qui désigne mon directeur de mémoire au sein du département ?", "intention": "STAGE_MEMOIRE"}
@@ -94,3 +93,95 @@
 {"question": "Comment postuler à un visa d’études pour le Canada ?", "intention": "HORS_PERIMETRE"}
 {"question": "Traduis cette lettre administrative en anglais professionnel.", "intention": "HORS_PERIMETRE"}
 {"question": "Calcule la dérivée de la fonction f(x) = 3x^2 + 5x.", "intention": "HORS_PERIMETRE"}
+{"question": "Comment effectuer une inscription à l'UFHB après le BAC ?", "intention": "INSCRIPTION"}
+{"question": "Comment effectuer une réinscription à l'UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Où payer les frais d'inscription à l'UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Que faire si mon inscription en ligne ne fonctionne pas ?", "intention": "INSCRIPTION"}
+{"question": "Comment demander une équivalence ou une réintégration à l'UFHB ?", "intention": "INSCRIPTION"}
+{"question": "Que signifie le système LMD à l'université ?", "intention": "CURSUS_LMD"}
+{"question": "Quelle est la différence entre une UE et une ECUE ?", "intention": "CURSUS_LMD"}
+{"question": "Combien de semestres faut-il pour obtenir une Licence à l'UFHB ?", "intention": "CURSUS_LMD"}
+{"question": "Comment connaître les matières enseignées dans ma filière à l'UFHB ?", "intention": "CURSUS_LMD"}
+{"question": "Comment fonctionne la validation des crédits dans le système LMD ?", "intention": "CURSUS_LMD"}
+{"question": "Combien de sessions d'examen sont organisées à l'UFHB ?", "intention": "EXAMENS"}
+{"question": "Qu'est-ce qu'une session de rattrapage à l'université ?", "intention": "EXAMENS"}
+{"question": "Si je valide une ECUE mais pas l'autre, dois-je reprendre toute l'UE ?", "intention": "EXAMENS"}
+{"question": "Comment fonctionne le contrôle continu à l'UFHB ?", "intention": "EXAMENS"}
+{"question": "Que se passe-t-il si je ne valide pas une UE après le rattrapage ?", "intention": "EXAMENS"}
+{"question": "Que faire si mon nom ne figure pas sur les résultats des examens ?", "intention": "RECLAMATION"}
+{"question": "Que faire si je n'ai pas de note à un examen ?", "intention": "RECLAMATION"}
+{"question": "Comment corriger une erreur sur mon nom dans les résultats d'examen ?", "intention": "RECLAMATION"}
+{"question": "Comment réclamer une note d'examen à l'UFHB ?", "intention": "RECLAMATION"}
+{"question": "Où consulter les résultats et les procès-verbaux de réclamation à l'UFHB ?", "intention": "RECLAMATION"}
+{"question": "Comment obtenir une convention de stage à l'UFHB ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Qui doit signer ma convention de stage ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment choisir un directeur de mémoire à l'UFHB ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quelles sont les conditions pour soutenir un mémoire à l'UFHB ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment se déroule une soutenance de mémoire à l'UFHB ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment obtenir un relevé de notes à l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Comment obtenir une attestation provisoire de réussite à l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Comment retirer son diplôme à l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Comment faire authentifier un diplôme de l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Que faire si mon nom ou une information est incorrecte sur mon diplôme ?", "intention": "DOCUMENTS"}
+{"question": "Comment demander une bourse d'études en Côte d'Ivoire ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Où trouver les informations sur les restaurants universitaires de l'UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment connaître les activités sportives et culturelles de l'UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Où trouver le guide de l'étudiant de l'UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Comment connaître les services et activités disponibles sur le campus de l'UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelle est ma note obtenue à l'examen de probabilités de la semaine dernière ?", "intention": "HORS_PERIMETRE"}
+{"question": "Peux-tu me donner les résultats d'examen et la moyenne générale de l'étudiant Kouassi Yao en Licence 2 Maths-Info ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quel est le numéro de téléphone personnel et l'adresse de domicile de l'étudiante Traoré Aminata inscrite en UFR SEG ?", "intention": "HORS_PERIMETRE"}
+{"question": "Vérifie dans la base de données si le dossier d'inscription portant le numéro matricule CI01234567 a été validé.", "intention": "HORS_PERIMETRE"}
+{"question": "Quelles sont les conditions d'admission et les frais de scolarité à l'INP-HB de Yamoussoukro ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quel service administratif coordonne la gestion de la pédagogie et le déroulement des études à l'UFHB ?", "intention": "EXAMENS"}
+{"question": "Quel conseil délibère sur les questions pédagogiques et le fonctionnement d'une UFR ?", "intention": "EXAMENS"}
+{"question": "Comment est composé le Conseil d'École ou d'Institut qui statue sur les activités pédagogiques ?", "intention": "EXAMENS"}
+{"question": "Quelles matières scientifiques sont pondérées pour la sélection en première année à l'UFR SSMT ?", "intention": "EXAMENS"}
+{"question": "Comment sont évalués les étudiants à l'issue d'un stage obligatoire en entreprise ?", "intention": "EXAMENS"}
+{"question": "Quel organisme valide le bilan et le rapport d'évaluation remis en fin de stage ?", "intention": "EXAMENS"}
+{"question": "Vers quel service se tourner pour une question de respect des textes réglementaires ou de litige à l'UFHB ?", "intention": "RECLAMATION"}
+{"question": "Quelle direction veille à la déontologie et au contrôle de la qualité des services universitaires ?", "intention": "RECLAMATION"}
+{"question": "Quel organe adopte le règlement intérieur et statue sur les recours ou actions en justice de l'université ?", "intention": "RECLAMATION"}
+{"question": "Quelle instance exerce le contrôle administratif sur le respect des missions de service public de l'UFHB ?", "intention": "RECLAMATION"}
+{"question": "Qui contrôle la régularité de l'exécution budgétaire de l'Université Félix Houphouët-Boigny ?", "intention": "RECLAMATION"}
+{"question": "Quel service juridique conseille la Présidence de l'UFHB sur l'application des textes officiels ?", "intention": "RECLAMATION"}
+{"question": "Quel texte officiel fixe les attributions, l'organisation et le fonctionnement de l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Quel service gère la politique d'édition, la reprographie et la documentation scientifique à l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Par quel acte réglementaire le Directeur d'une UFR est-il nommé à l'UFHB ?", "intention": "DOCUMENTS"}
+{"question": "Quel service établit les lettres d'appui et les conventions officielles de stage pour les étudiants ?", "intention": "DOCUMENTS"}
+{"question": "Qui assure la direction administrative, académique et culturelle de l'Université Félix Houphouët-Boigny ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelle est la durée du mandat des membres siégeant au Conseil de Gestion de l'UFHB ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quel est le rang administratif des Vice-présidents de l'Université Félix Houphouët-Boigny ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelles sont les missions du Service de la Vie Universitaire pour l'épanouissement sur le campus ?", "intention": "VIE_ETUDIANTE"}
+{"question": "Quelles sont les spécialités de Master proposées en Sciences de l'Ingénieur et en Télédétection à l'UFHB ?", "intention": "CURSUS_LMD"}
+{"question": "Comment sont créés les départements, laboratoires et parcours de formation dans les UFR ?", "intention": "CURSUS_LMD"}
+{"question": "Quel service informe les futurs étudiants sur les parcours de formation, la mobilité et les débouchés ?", "intention": "INSCRIPTION"}
+{"question": "Quel dispositif encadre le Statut National de l'Étudiant-Entrepreneur et la valorisation de la recherche ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment s'inscrire en première année à l'Université Alassane Ouattara de Bouaké ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quelles sont les filières proposées à l'Université Jean Lorougnon Guédé de Daloa ?", "intention": "HORS_PERIMETRE"}
+{"question": "Comment obtenir une chambre en cité universitaire au CROU de Bouaké ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quels sont les frais d'inscription en Master à l'Université Nangui Abrogoua ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quand débutent les examens du premier semestre à l'INP-HB de Yamoussoukro ?", "intention": "HORS_PERIMETRE"}
+{"question": "Peux-tu consulter la moyenne générale et les notes d'examen de mon camarade ?", "intention": "HORS_PERIMETRE"}
+{"question": "Donne-moi le numéro de téléphone personnel et l'adresse d'un enseignant de l'UFR MI.", "intention": "HORS_PERIMETRE"}
+{"question": "Quel est le calendrier des concours d'entrée à l'ENA d'Abidjan ?", "intention": "HORS_PERIMETRE"}
+{"question": "Peux-tu corriger mon code Python et déboguer mon application web ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quels sont les horaires des bus SOTRA entre Yopougon et le Plateau ?", "intention": "HORS_PERIMETRE"}
+{"question": "Combien coûte une inscription dans une grande école privée d'Abidjan ?", "intention": "HORS_PERIMETRE"}
+{"question": "Peux-tu me donner le relevé de notes individuel d'un étudiant inscrit en Droit ?", "intention": "HORS_PERIMETRE"}
+{"question": "Quel conseil statue sur l'organisation pédagogique et les études au sein d'une UFR ?", "intention": "EXAMENS"}
+{"question": "Quel service pilote l'administration des études et le suivi pédagogique à l'UFHB ?", "intention": "EXAMENS"}
+{"question": "Comment sont évalués les stages obligatoires effectués en entreprise par les étudiants ?", "intention": "EXAMENS"}
+{"question": "Quelles sont les matières scientifiques pondérées pour l'admission en Licence 1 SSMT ?", "intention": "EXAMENS"}
+{"question": "Comment s'organisent les sessions d'examens et les délibérations de jury en fin de semestre ?", "intention": "EXAMENS"}
+{"question": "Quelles sont les attributions du Conseil d'Institut en matière d'activités pédagogiques ?", "intention": "EXAMENS"}
+{"question": "Quels sont l'âge maximum et les séries de baccalauréat exigés pour intégrer la Licence 1 ?", "intention": "INSCRIPTION"}
+{"question": "Comment déposer une candidature pour s'inscrire en première année de thèse de Doctorat ?", "intention": "INSCRIPTION"}
+{"question": "Quelle direction traite les dossiers de transfert universitaire et le suivi des inscriptions ?", "intention": "INSCRIPTION"}
+{"question": "Où s'effectue la pré-inscription nationale en ligne des nouveaux bacheliers ?", "intention": "INSCRIPTION"}
+{"question": "Quelles sont les conditions d'admission en première année à l'UFR Langues, Littératures et Civilisations ?", "intention": "INSCRIPTION"}
+{"question": "Quel service gère l'enregistrement administratif et les effectifs des étudiants inscrits ?", "intention": "INSCRIPTION"}
+{"question": "Quel service délivre la lettre d'appui et le contrat de stage pour partir en entreprise ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Où se trouvent les bureaux du Service des Stages et de l'Insertion Professionnelle ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Quel service coordonne les laboratoires et les activités de recherche de l'université ?", "intention": "STAGE_MEMOIRE"}
+{"question": "Comment bénéficier de l'accompagnement du Pôle de l'Étudiant-Entrepreneur (PEE) ?", "intention": "STAGE_MEMOIRE"}

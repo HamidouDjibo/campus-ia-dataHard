@@ -1,3 +1,4 @@
+import re
 import json
 import random
 from pathlib import Path
@@ -5,6 +6,8 @@ from pathlib import Path
 import mlflow
 import numpy as np
 import torch
+import torch.nn as nn
+from sklearn.utils.class_weight import compute_class_weight
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
@@ -22,9 +25,9 @@ MODEL_NAME = "camembert-base"
 EXPERIMENT_NAME = "campus-ia-intent-classification"
 SEED = 42
 BATCH_SIZE = 8
-EPOCHS = 12
-ENCODER_LR = 5e-5
-HEAD_LR = 3e-4
+EPOCHS = 14
+ENCODER_LR = 4e-5
+HEAD_LR = 1.5e-4
 MAX_LENGTH = 96
 
 
@@ -193,6 +196,9 @@ def run_camembert_finetuning(
         optimizer, num_warmup_steps=int(0.1 * total_steps), num_training_steps=total_steps
     )
 
+    class_weights = compute_class_weight(class_weight="balanced", classes=np.arange(n_classes), y=np.array(y_train))
+    loss_fn = nn.CrossEntropyLoss(weight=torch.tensor(class_weights, dtype=torch.float32, device=device), label_smoothing=0.05)
+
     best_val_f1 = -1.0
     history = []
     model_dir.mkdir(parents=True, exist_ok=True)
@@ -220,8 +226,9 @@ def run_camembert_finetuning(
             for batch in train_loader:
                 optimizer.zero_grad()
                 batch = {k: v.to(device) for k, v in batch.items()}
+                labels = batch.pop("labels")
                 outputs = model(**batch)
-                loss = outputs.loss
+                loss = loss_fn(outputs.logits, labels)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 optimizer.step()
@@ -242,7 +249,7 @@ def run_camembert_finetuning(
             mlflow.log_metrics({"train_loss": avg_loss, "val_f1_macro": val_f1}, step=epoch)
             print(f"Époque {epoch:02d}/{EPOCHS:02d} | Loss={avg_loss:.4f} | Val F1-macro={val_f1:.4f}")
 
-            if val_f1 >= best_val_f1:
+            if val_f1 > best_val_f1:
                 best_val_f1 = val_f1
                 model.save_pretrained(model_dir)
                 tokenizer.save_pretrained(model_dir)
@@ -301,27 +308,37 @@ def train_and_evaluate(
     mlflow.set_tracking_uri("sqlite:///mlruns/mlflow.db")
     mlflow.set_experiment(EXPERIMENT_NAME)
 
+    def _norm(s: str) -> str:
+        return re.sub(r"\s+", " ", s.strip().lower()).replace("’", "'")
+
     texts, intents = load_questions(data_path)
+    seen_norms = {_norm(t) for t in texts}
+
+    if extra_train_path.exists():
+        extra_texts, extra_intents = load_questions(extra_train_path)
+        for t, intent in zip(extra_texts, extra_intents):
+            nt = _norm(t)
+            if nt not in seen_norms:
+                texts.append(t)
+                intents.append(intent)
+                seen_norms.add(nt)
+
     unique_labels = sorted(set(intents))
     label2id = {label: idx for idx, label in enumerate(unique_labels)}
     id2label = {idx: label for label, idx in label2id.items()}
     y = [label2id[intent] for intent in intents]
 
-    # Split stratifié : 2 exemples par intention en validation (16) et 2 en test (16)
+    # Split stratifié global : 4 exemples par intention en validation (32) et 4 en test (32)
     n_classes = len(unique_labels)
     X_train, X_temp, y_train, y_temp = train_test_split(
-        texts, y, test_size=n_classes * 4, stratify=y, random_state=SEED
+        texts, y, test_size=n_classes * 8, stratify=y, random_state=SEED
     )
     X_val, X_test, y_val, y_test = train_test_split(
-        X_temp, y_temp, test_size=n_classes * 2, stratify=y_temp, random_state=SEED
+        X_temp, y_temp, test_size=n_classes * 4, stratify=y_temp, random_state=SEED
     )
 
-    if extra_train_path.exists():
-        extra_texts, extra_intents = load_questions(extra_train_path)
-        for t, intent in zip(extra_texts, extra_intents):
-            if intent in label2id:
-                X_train.append(t)
-                y_train.append(label2id[intent])
+    eval_set = {_norm(q) for q in X_val} | {_norm(q) for q in X_test}
+    assert not ({_norm(q) for q in X_train} & eval_set), "Fuite de données détectée !"
 
     print(f"Split stratifié -> train={len(X_train)}, val={len(X_val)}, test={len(X_test)}")
 
@@ -353,7 +370,7 @@ def train_and_evaluate(
     print("\n=== SYNTHÈSE COMPARATIVE (MLFLOW) ===")
     print(f"Baseline TF-IDF + LogReg : Test F1-macro = {baseline_results['test_f1_macro']:.4f}")
     print(f"CamemBERT fine-tuné      : Test F1-macro = {camembert_results['test_f1_macro']:.4f}")
-    print(f"Gain CamemBERT           : +{camembert_results['test_f1_macro'] - baseline_results['test_f1_macro']:.4f}")
+    print(f"Gain CamemBERT           : {camembert_results['test_f1_macro'] - baseline_results['test_f1_macro']:+.4f}")
     print(f"Métriques exportées dans {metrics_path} et runs enregistrés dans mlruns/mlflow.db")
 
 

@@ -1,9 +1,9 @@
 {
   "seed": 42,
   "split_sizes": {
-    "train": 126,
-    "val": 16,
-    "test": 16
+    "train": 188,
+    "val": 32,
+    "test": 32
   },
   "labels": [
     "CURSUS_LMD",
@@ -17,23 +17,13 @@
   ],
   "baseline": {
     "model_name": "TF-IDF + LogisticRegression",
-    "val_f1_macro": 0.4235,
-    "test_f1_macro": 0.775,
-    "test_accuracy": 0.75,
+    "val_f1_macro": 0.6144,
+    "test_f1_macro": 0.8437,
+    "test_accuracy": 0.8438,
     "confusion_matrix": [
       [
-        1,
+        4,
         0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1
-      ],
-      [
-        0,
-        2,
         0,
         0,
         0,
@@ -42,9 +32,9 @@
         0
       ],
       [
-        1,
         0,
-        1,
+        4,
+        0,
         0,
         0,
         0,
@@ -53,116 +43,96 @@
       ],
       [
         0,
-        0,
-        0,
         1,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        2,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2
-      ]
-    ]
-  },
-  "camembert": {
-    "model_name": "camembert-base",
-    "best_val_f1_macro": 0.8738,
-    "test_f1_macro": 0.8363,
-    "test_accuracy": 0.8125,
-    "confusion_matrix": [
-      [
         3,
         0,
         0,
         0,
         0,
-        0,
-        0,
         0
       ],
       [
         0,
-        2,
+        0,
+        0,
+        4,
         0,
         0,
         0,
-        0,
-        0,
-        0
+        1
       ],
       [
         1,
         0,
-        1,
         0,
         0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        1,
-        0,
+        3,
         0,
         0,
         0
       ],
       [
+        0,
         0,
         0,
         0,
         0,
         2,
         0,
+        1
+      ],
+      [
+        1,
         0,
+        0,
+        0,
+        0,
+        0,
+        3,
         0
       ],
       [
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "camembert": {
+    "model_name": "camembert-base",
+    "best_val_f1_macro": 0.8689,
+    "test_f1_macro": 0.8721,
+    "test_accuracy": 0.875,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
         0,
         0,
         1,
@@ -173,11 +143,21 @@
         0,
         0,
         0,
+        5,
         0,
         0,
         0,
+        0
+      ],
+      [
         1,
-        2
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
       ],
       [
         0,
@@ -185,71 +165,101 @@
         0,
         0,
         0,
+        3,
+        0,
+        0
+      ],
+      [
         0,
         0,
-        2
+        1,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3
       ]
     ],
     "learning_curves": [
       {
         "epoch": 1,
-        "train_loss": 2.0954,
-        "val_f1_macro": 0.125
+        "train_loss": 2.0912,
+        "val_f1_macro": 0.0833
       },
       {
         "epoch": 2,
-        "train_loss": 2.0381,
-        "val_f1_macro": 0.2765
+        "train_loss": 2.0466,
+        "val_f1_macro": 0.5896
       },
       {
         "epoch": 3,
-        "train_loss": 1.7374,
-        "val_f1_macro": 0.4988
+        "train_loss": 1.7808,
+        "val_f1_macro": 0.7543
       },
       {
         "epoch": 4,
-        "train_loss": 1.2136,
-        "val_f1_macro": 0.6792
+        "train_loss": 1.3174,
+        "val_f1_macro": 0.7253
       },
       {
         "epoch": 5,
-        "train_loss": 0.7129,
-        "val_f1_macro": 0.8738
+        "train_loss": 0.8747,
+        "val_f1_macro": 0.8112
       },
       {
         "epoch": 6,
-        "train_loss": 0.3163,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.5815,
+        "val_f1_macro": 0.8689
       },
       {
         "epoch": 7,
-        "train_loss": 0.1177,
-        "val_f1_macro": 0.6905
+        "train_loss": 0.3905,
+        "val_f1_macro": 0.7452
       },
       {
         "epoch": 8,
-        "train_loss": 0.0549,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.3072,
+        "val_f1_macro": 0.7766
       },
       {
         "epoch": 9,
-        "train_loss": 0.0698,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.3243,
+        "val_f1_macro": 0.7779
       },
       {
         "epoch": 10,
-        "train_loss": 0.0528,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.2877,
+        "val_f1_macro": 0.7751
       },
       {
         "epoch": 11,
-        "train_loss": 0.0226,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.2878,
+        "val_f1_macro": 0.7779
       },
       {
         "epoch": 12,
-        "train_loss": 0.0215,
-        "val_f1_macro": 0.8155
+        "train_loss": 0.271,
+        "val_f1_macro": 0.7751
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.2706,
+        "val_f1_macro": 0.7751
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.2708,
+        "val_f1_macro": 0.7751
       }
     ]
   }
