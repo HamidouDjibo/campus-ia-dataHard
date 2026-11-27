@@ -1,0 +1,143 @@
+{
+  "grounded_questions_count": 60,
+  "corpus_chunks_count": 83,
+  "rrf_config": {
+    "k": 20,
+    "bm25_weight": 0.6,
+    "dense_weight": 0.4
+  },
+  "modes": {
+    "bm25": {
+      "recall_at_1": 0.7167,
+      "recall_at_3": 0.8833,
+      "recall_at_5": 0.9167,
+      "mrr": 0.8107
+    },
+    "dense": {
+      "recall_at_1": 0.3333,
+      "recall_at_3": 0.6333,
+      "recall_at_5": 0.8333,
+      "mrr": 0.521
+    },
+    "hybrid": {
+      "recall_at_1": 0.5833,
+      "recall_at_3": 0.8667,
+      "recall_at_5": 0.95,
+      "mrr": 0.7372
+    }
+  },
+  "hybrid_misses_top3": [
+    {
+      "qid": "Q055",
+      "intention": "STAGE_MEMOIRE",
+      "question": "Quel dispositif accompagne l’entrepreneuriat étudiant et l’incubation de projets à l’UFHB ?",
+      "gold_chunks": [
+        "PORTAIL-UFHB-2026_p04_c01"
+      ],
+      "gold_rank": 4,
+      "top3_retrieved": [
+        "PORTAIL-UFHB-2026_p05_c01",
+        "PORTAIL-UFHB-2026_p03_c01",
+        "PORTAIL-UFHB-2026_p01_c02"
+      ]
+    },
+    {
+      "qid": "Q064",
+      "intention": "INSCRIPTION",
+      "question": "Quel service gère l'inscription administrative et le suivi des effectifs étudiants à l'UFHB ?",
+      "gold_chunks": [
+        "DECRET-ORG-2023_p14_c01"
+      ],
+      "gold_rank": 5,
+      "top3_retrieved": [
+        "PORTAIL-UFHB-2026_p05_c01",
+        "DECRET-ORG-2023_p13_c01",
+        "PORTAIL-UFHB-2026_p01_c02"
+      ]
+    },
+    {
+      "qid": "Q065",
+      "intention": "INSCRIPTION",
+      "question": "Quelles sont les conditions d'accès en première année de Licence à l'UFR Langues, Littératures et Civilisations (LLC) ?",
+      "gold_chunks": [
+        "PRES-INST-UFHB_p04_c02"
+      ],
+      "gold_rank": 7,
+      "top3_retrieved": [
+        "PRES-INST-UFHB_p04_c01",
+        "PRES-INST-UFHB_p23_c01",
+        "PRES-INST-UFHB_p22_c02"
+      ]
+    },
+    {
+      "qid": "Q069",
+      "intention": "CURSUS_LMD",
+      "question": "Quels parcours de Master en Informatique sont proposés à l'UFR Mathématiques et Informatique (MI) ?",
+      "gold_chunks": [
+        "PRES-INST-UFHB_p08_c01"
+      ],
+      "gold_rank": 5,
+      "top3_retrieved": [
+        "PRES-INST-UFHB_p07_c02",
+        "PRES-INST-UFHB_p05_c01",
+        "PORTAIL-UFHB-2026_p02_c01"
+      ]
+    },
+    {
+      "qid": "Q084",
+      "intention": "RECLAMATION",
+      "question": "Quel organe exerce le contrôle administratif et financier sur l'accomplissement des missions de service de l'UFHB ?",
+      "gold_chunks": [
+        "DECRET-ORG-2023_p04_c01"
+      ],
+      "gold_rank": 6,
+      "top3_retrieved": [
+        "PORTAIL-UFHB-2026_p05_c01",
+        "DECRET-ORG-2023_p06_c01",
+        "PORTAIL-UFHB-2026_p01_c02"
+      ]
+    },
+    {
+      "qid": "Q090",
+      "intention": "STAGE_MEMOIRE",
+      "question": "Quel Master professionnel en sciences du langage ou métiers de l'édition musicale est proposé à l'UFR LLC ?",
+      "gold_chunks": [
+        "PRES-INST-UFHB_p24_c02"
+      ],
+      "gold_rank": 5,
+      "top3_retrieved": [
+        "PRES-INST-UFHB_p24_c01",
+        "PRES-INST-UFHB_p23_c01",
+        "PRES-INST-UFHB_p21_c01"
+      ]
+    },
+    {
+      "qid": "Q098",
+      "intention": "VIE_ETUDIANTE",
+      "question": "Quelles sont les attributions générales du Président de l'Université Félix Houphouët-Boigny ?",
+      "gold_chunks": [
+        "DECRET-ORG-2023_p06_c01"
+      ],
+      "gold_rank": 27,
+      "top3_retrieved": [
+        "PRES-INST-UFHB_p01_c01",
+        "DECRET-ORG-2023_p02_c01",
+        "DECRET-ORG-2023_p04_c01"
+      ]
+    },
+    {
+      "qid": "Q099",
+      "intention": "VIE_ETUDIANTE",
+      "question": "Comment sont nommés les Vice-présidents de l'UFHB et quel rang administratif ont-ils ?",
+      "gold_chunks": [
+        "DECRET-ORG-2023_p07_c02"
+      ],
+      "gold_rank": 5,
+      "top3_retrieved": [
+        "DECRET-ORG-2023_p10_c01",
+        "DECRET-ORG-2023_p07_c01",
+        "DECRET-ORG-2023_p18_c01"
+      ]
+    }
+  ]
+}
