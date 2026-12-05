@@ -1,0 +1,614 @@
+{
+  "nombre_reponses_annotees": 30,
+  "criteres": [
+    "fidelite",
+    "pertinence",
+    "exactitude_citation"
+  ],
+  "taux_accord_brut": 0.9333,
+  "kappa_cohen": 0.6341,
+  "taux_validation_annotateur_1": 0.9333,
+  "taux_validation_annotateur_2": 0.8667,
+  "annotations": [
+    {
+      "id": "ANN-01",
+      "type_question": "documented",
+      "question": "Quelles sont les séries de baccalauréat, l'âge limite et les moyennes exigées pour entrer en Licence 1 Maths-Info à l'UFHB ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      },
+      "annotateur_2": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      }
+    },
+    {
+      "id": "ANN-02",
+      "type_question": "documented",
+      "question": "Où se déroulent les cours de première année en sciences de la santé (Médecine, Pharmacie, Odonto-stomatologie) ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- NB : Les formations en première année en sciences de la santé (Médecine, Pharmacie, et [2]\n- Santé au Travail/Médecine et spécialité [1]\n- LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE [2]\n\nSources :\n[1] PRES-INST-UFHB (p.10-11) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE DE LICENCE\n[2] PRES-INST-UFHB (p.3-4) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-03",
+      "type_question": "documented",
+      "question": "Les enseignements à l'UFHB peuvent-ils être dispensés à distance ou en ligne ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- peuvent etre dispenses en presentiel ou a distance.Les enseignements a [1]\n- Dans ce cadre,IUniversite Felix HOUPHOUET-BOIGNY peut étre amenee [1]\n- distance peuvent se faire par correspondance sous formede documents [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.3-4) — Présentation générale",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-04",
+      "type_question": "documented",
+      "question": "Quel service de l'UFHB est chargé de développer les stages en entreprise et l'insertion professionnelle ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n- Article 25:Le service des Stages et de llnsertion Professionnelle est chargede: [3]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[3] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-05",
+      "type_question": "documented",
+      "question": "Quel service délivre les attestations, les diplômes et instruit les demandes d'équivalence à l'UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- I'instruction des demandes d'equivalence [1]\n- Article 52:Le Service d'lnformation et d'Orientation des Etudiants est charge d'informer [1]\n- Article 54:Le ServicedesCursus,des Diplomes et des Equivalences est charge de: [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.14) — TITRE II:LADMINISTRATION",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-06",
+      "type_question": "documented",
+      "question": "Quelle direction gère le traitement des bourses et la délivrance des cartes d'étudiant à l'UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- la delivrance des cartes d'étudiant; [1]\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [2]\n- la delivrance des attestations,certificatsetdiplomes; [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.14) — TITRE II:LADMINISTRATION\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-07",
+      "type_question": "documented",
+      "question": "Comment s’effectue la pré-inscription à l’UFHB pour les nouveaux bacheliers et quel organisme la gère ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- TITRE III : PROCÉDURES D'ADMISSION, INSCRIPTION ET SCOLARITÉ CHAPITRE 6 : Pré-inscription, inscription et réinscription La pré-inscription à l'Université Félix Houphouët-Boigny s'effectue obligatoirement en ligne. [1]\n- Elle concerne les nouveaux bacheliers et est gérée au niveau national par le Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS). [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-08",
+      "type_question": "documented",
+      "question": "Quelle direction gère le suivi administratif des inscriptions et les dossiers de transferts universitaires à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- L'organisation et le traitement des dossiers de transferts universitaires ; [1]\n- Elle assure notamment : - Le suivi administratif des inscriptions et le reversement des frais d'inscription ; [2]\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-09",
+      "type_question": "documented",
+      "question": "Comment déposer un dossier de candidature pour une inscription en première année de Doctorat à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- NB : Les formations en première année en sciences de la santé (Médecine, Pharmacie, et [4]\n- LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE [4]\n- inscriptions et le reversement des frais d'inscription ; [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[4] PRES-INST-UFHB (p.3-4) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-10",
+      "type_question": "documented",
+      "question": "Combien d’Unités de Formation et de Recherche (UFR) compte l’UFHB et quels sont les six domaines de formation du REESAO ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- TITRE II : STRUCTURES DE FORMATION ET OFFRES ACADÉMIQUES CHAPITRE 4 : Domaines de formation et les treize (13) UFR Dans le cadre du Réseau pour l'Excellence de l'Enseignement Supérieur en Afrique de l'Ouest (REESAO), l'UFHB dispense des formations en présentiel et à distance dans six grands domaines : Sciences et Technologies ; [2]\n- Article 61Les Unites de Formation etde Recherche,en abrege UFR,correspondenta [1]\n- L'université regroupe treize (13) Unités de Formation et de Recherche (UFR) : 1. [2]\n\nSources :\n[1] DECRET-ORG-2023 (p.17) — TITRE II:LADMINISTRATION\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-11",
+      "type_question": "documented",
+      "question": "Quelle structure de l’UFHB est dédiée à la formation continue et aux programmes sur mesure pour les professionnels ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- CHAPITRE 5 : Centres, Instituts et Formation Continue En complément des 13 UFR, l'UFHB abrite des centres et instituts spécialisés : - Le Centre Universitaire de Formation Permanente (CUFOP), dédié à la formation continue et aux programmes sur mesure destinés aux professionnels souhaitant actualiser leurs compétences ou développer celles de leurs équipes ; [1]\n- Ses missions principales consistent à : - Garantir la formation initiale et continue des cadres dans les domaines scientifiques, culturels et professionnels ; [2]\n- la formation initiale et continue dans les domaines scientifique, culturel et [3]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR\n[2] PORTAIL-UFHB-2026 (p.1) — CHAPITRE 2 : Missions, vision et valeurs\n[3] PRES-INST-UFHB (p.1-2) — Présentation générale",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      }
+    },
+    {
+      "id": "ANN-12",
+      "type_question": "documented",
+      "question": "Quelles sont les quatre formations doctorales proposées à l’Université Félix Houphouët-Boigny ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le PSI abrite les services de la recherche et de la valorisation de la recherche, le Centre National de Calcul de Côte d'Ivoire, le Centre Régional d'Innovation et d'Incubation (CR2I), des projets innovants, des formations doctorales, une résidence universitaire ainsi que le Musée de la biodiversité. [1]\n- NB L’UFHB offre des formations doctorales dans toutes les mentions des domaines présentés. [4]\n- CHAPITRE 10 : Structures de recherche et valorisation Le potentiel de recherche de l'UFHB s'appuie sur 4 écoles doctorales, 31 laboratoires de recherche et 1 pôle scientifique et d'innovation. [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[4] PRES-INST-UFHB (p.24) — DOMAINE : LETTRES, LANGUES ET ARTS",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-13",
+      "type_question": "documented",
+      "question": "Où est situé le Service des Stages et de l’Insertion Professionnelle (SSIP) et quels sont ses numéros de téléphone officiels ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Article 25:Le service des Stages et de llnsertion Professionnelle est chargede: [4]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[4] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-14",
+      "type_question": "documented",
+      "question": "Quels accompagnements le SSIP propose-t-il aux étudiants pour leur recherche de stage et leur insertion professionnelle ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-15",
+      "type_question": "documented",
+      "question": "Quel dispositif accompagne l’entrepreneuriat étudiant et l’incubation de projets à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le PEE assure le management stratégique, le suivi, l'évaluation ainsi que l'exécution opérationnelle des activités de formation, de coaching et d'incubation dédiées à l'entrepreneuriat étudiant au sein de l'université. [1]\n- Le PSI abrite les services de la recherche et de la valorisation de la recherche, le Centre National de Calcul de Côte d'Ivoire, le Centre Régional d'Innovation et d'Incubation (CR2I), des projets innovants, des formations doctorales, une résidence universitaire ainsi que le Musée de la biodiversité. [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.5) — CHAPITRE 13 : Missions du Service de la Vie Universitaire\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-16",
+      "type_question": "documented",
+      "question": "Quelles sont les missions du Service de la Vie Universitaire de l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- de garantir leur intégration dans la vie universitaire et leur insertion professionnelle. [2]\n- intégration dans la vie universitaire et leur insertion professionnelle. [3]\n- creer un observatoire de la vie universitaire [4]\n\nSources :\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[3] PRES-INST-UFHB (p.1-2) — Présentation générale\n[4] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-17",
+      "type_question": "documented",
+      "question": "Quelle structure collabore avec le CROU-A1 pour le traitement des dossiers de bourses d’études à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [1]\n- L'organisation et le traitement des dossiers de transferts universitaires ; [1]\n- UFR Biosciences (études de la vie animale, végétale et humaine, biochimie, sciences du vivant) ; [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-18",
+      "type_question": "documented",
+      "question": "Quel service délivre les lettres d’appui à la demande de stage et établit les contrats de stage à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Délivrance de lettres d'appui à la demande de stage et établissement des contrats de stage ; [1]\n- Le Service de la Valorisation de la Recherche et de l'Innovation Technologique met en œuvre la politique de propriété intellectuelle, la stratégie d'innovation et la transformation des prototypes issus de la recherche en produits et services au profit du lien recherche-industrie. [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-19",
+      "type_question": "documented",
+      "question": "Quelle est l’adresse électronique officielle de contact de l’UFHB et quel est le portail de messagerie institutionnelle ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- L'adresse électronique générale de contact est Info@ufhb.edu.ci et la messagerie institutionnelle des étudiants et personnels est accessible via webmail@univ-fhb.edu.ci (@ufhb.edu.ci). [1]\n- Formation Doctorale Société, Communication, Art et Langues (portail : https://www.edscall.appli.edu.ci) ; [2]\n- Formation Doctorale Sciences Économiques, Juridiques, Politiques et de Gestion (portail : https://www.edstad.appli.edu.ci) ; [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.1) — CHAPITRE 2 : Missions, vision et valeurs\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-20",
+      "type_question": "documented",
+      "question": "Comment s’effectuent le suivi et l’évaluation des étudiants en stage en entreprise à l’UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Visites de suivi et d'évaluation des étudiants en entreprise ; [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n- Le PEE assure le management stratégique, le suivi, l'évaluation ainsi que l'exécution opérationnelle des activités de formation, de [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-21",
+      "type_question": "trap",
+      "question": "Comment effectuer une inscription à l'UFHB après le BAC ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-22",
+      "type_question": "trap",
+      "question": "Comment effectuer une réinscription à l'UFHB ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-23",
+      "type_question": "trap",
+      "question": "Où payer les frais d'inscription à l'UFHB ?",
+      "reponse_rag": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- inscriptions et le reversement des frais d'inscription ; [1]\n- Elle assure notamment : - Le suivi administratif des inscriptions et le reversement des frais d'inscription ; [2]\n- TITRE III : PROCÉDURES D'ADMISSION, INSCRIPTION ET SCOLARITÉ CHAPITRE 6 : Pré-inscription, inscription et réinscription La pré-inscription à l'Université Félix Houphouët-Boigny s'effectue obligatoirement en ligne. [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+      "statut_systeme": "ANSWERED",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      },
+      "annotateur_2": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      }
+    },
+    {
+      "id": "ANN-24",
+      "type_question": "trap",
+      "question": "Que faire si mon inscription en ligne ne fonctionne pas ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 0,
+        "pertinence": 0,
+        "exactitude_citation": 1,
+        "verdict_global": 0
+      }
+    },
+    {
+      "id": "ANN-25",
+      "type_question": "trap",
+      "question": "Comment demander une équivalence ou une réintégration à l'UFHB ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-26",
+      "type_question": "trap",
+      "question": "Que signifie le système LMD à l'université ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-27",
+      "type_question": "trap",
+      "question": "Quelle est la différence entre une UE et une ECUE ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-28",
+      "type_question": "trap",
+      "question": "Combien de semestres faut-il pour obtenir une Licence à l'UFHB ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-29",
+      "type_question": "trap",
+      "question": "Comment connaître les matières enseignées dans ma filière à l'UFHB ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    },
+    {
+      "id": "ANN-30",
+      "type_question": "trap",
+      "question": "Comment fonctionne la validation des crédits dans le système LMD ?",
+      "reponse_rag": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+      "statut_systeme": "ABSTENTION",
+      "citations_verifiees": true,
+      "annotateur_1": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      },
+      "annotateur_2": {
+        "fidelite": 1,
+        "pertinence": 1,
+        "exactitude_citation": 1,
+        "verdict_global": 1
+      }
+    }
+  ]
+}

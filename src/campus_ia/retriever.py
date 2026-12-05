@@ -300,7 +300,7 @@ def evaluate_retrieval(
     print(f"\n=== BENCHMARK RETRIEVAL SUR {len(grounded)} QUESTIONS ANCRÉES ===")
     for mode in ("bm25", "dense", "hybrid"):
         hits_at_1, hits_at_3, hits_at_5 = [], [], []
-        reciprocal_ranks = []
+        reciprocal_ranks, reciprocal_ranks_at_5 = [], []
 
         for q in grounded:
             gold_ids = set(q["chunks_justificatifs"])
@@ -315,13 +315,17 @@ def evaluate_retrieval(
             hits_at_5.append(hit5)
 
             rr = 0.0
+            rr5 = 0.0
             best_rank = None
             for rank, cid in enumerate(ranked_ids, start=1):
                 if cid in gold_ids:
                     rr = 1.0 / rank
+                    if rank <= 5:
+                        rr5 = 1.0 / rank
                     best_rank = rank
                     break
             reciprocal_ranks.append(rr)
+            reciprocal_ranks_at_5.append(rr5)
 
             if mode == "hybrid" and not hit3:
                 summary["hybrid_misses_top3"].append(
@@ -339,6 +343,7 @@ def evaluate_retrieval(
             "recall_at_1": round(float(np.mean(hits_at_1)), 4),
             "recall_at_3": round(float(np.mean(hits_at_3)), 4),
             "recall_at_5": round(float(np.mean(hits_at_5)), 4),
+            "mrr_at_5": round(float(np.mean(reciprocal_ranks_at_5)), 4),
             "mrr": round(float(np.mean(reciprocal_ranks)), 4),
         }
         summary["modes"][mode] = metrics

@@ -1,0 +1,860 @@
+{
+  "eval_total_questions": 30,
+  "documented_questions": 20,
+  "trap_questions": 10,
+  "lora_training_info": {
+    "base_model": "distilgpt2",
+    "dataset_total_pairs": 360,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "c_attn"
+    ],
+    "device": "cpu",
+    "steps": 15,
+    "initial_loss": 5.6146,
+    "final_loss": 5.7103,
+    "train_time_seconds": 14.68
+  },
+  "comparison_metrics": {
+    "few_shot": {
+      "factual_grounding_score": 0.0867,
+      "verifiable_citation_rate": 0.0,
+      "trap_abstention_rate": 0.0,
+      "hallucination_rate_on_traps": 1.0,
+      "avg_latency_ms": 1116.51
+    },
+    "qlora_lora": {
+      "factual_grounding_score": 0.09,
+      "verifiable_citation_rate": 0.0,
+      "trap_abstention_rate": 0.0,
+      "hallucination_rate_on_traps": 1.0,
+      "avg_latency_ms": 1040.09
+    },
+    "pipeline_rag": {
+      "factual_grounding_score": 0.8733,
+      "verifiable_citation_rate": 0.95,
+      "trap_abstention_rate": 0.9,
+      "hallucination_rate_on_traps": 0.1,
+      "avg_latency_ms": 341.63
+    }
+  },
+  "detailed_predictions": {
+    "few_shot": [
+      {
+        "question": "Quelles sont les séries de baccalauréat, l'âge limite et les moyennes exigées pour entrer en Licence 1 Maths-Info à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1049.49
+      },
+      {
+        "question": "Où se déroulent les cours de première année en sciences de la santé (Médecine, Pharmacie, Odonto-stomatologie) ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 983.85
+      },
+      {
+        "question": "Les enseignements à l'UFHB peuvent-ils être dispensés à distance ou en ligne ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1120.77
+      },
+      {
+        "question": "Quel service de l'UFHB est chargé de développer les stages en entreprise et l'insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'Insertion Professionnelle (SSIP).\nExemple 3 - Q: Quel service de l'UFHB ?",
+        "factual_overlap": 0.2,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1116.7
+      },
+      {
+        "question": "Quel service délivre les attestations, les diplômes et instruit les demandes d'équivalence à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1131.65
+      },
+      {
+        "question": "Quelle direction gère le traitement des bourses et la délivrance des cartes d'étudiant à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1130.25
+      },
+      {
+        "question": "Comment s’effectue la pré-inscription à l’UFHB pour les nouveaux bacheliers et quel organisme la gère ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB pour les nouveaux bacheliers et quel organisme la gère ?\nR: Le Service des",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1138.34
+      },
+      {
+        "question": "Quelle direction gère le suivi administratif des inscriptions et les dossiers de transferts universitaires à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1122.8
+      },
+      {
+        "question": "Comment déposer un dossier de candidature pour une inscription en première année de Doctorat à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1111.16
+      },
+      {
+        "question": "Combien d’Unités de Formation et de Recherche (UFR) compte l’UFHB et quels sont les six domaines de formation du REESAO ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1256.26
+      },
+      {
+        "question": "Quelle structure de l’UFHB est dédiée à la formation continue et aux programmes sur mesure pour les professionnels ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1158.48
+      },
+      {
+        "question": "Quelles sont les quatre formations doctorales proposées à l’Université Félix Houphouët-Boigny ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1122.5
+      },
+      {
+        "question": "Où est situé le Service des Stages et de l’Insertion Professionnelle (SSIP) et quels sont ses numéros de téléphone officiels ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l’Insertion Professionnelle (SSIP) et quels sontes numéros de téléphone offici",
+        "factual_overlap": 0.3333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1112.8
+      },
+      {
+        "question": "Quels accompagnements le SSIP propose-t-il aux étudiants pour leur recherche de stage et leur insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1165.84
+      },
+      {
+        "question": "Quel dispositif accompagne l’entrepreneuriat étudiant et l’incubation de projets à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1126.83
+      },
+      {
+        "question": "Quelles sont les missions du Service de la Vie Universitaire de l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1081.37
+      },
+      {
+        "question": "Quelle structure collabore avec le CROU-A1 pour le traitement des dossiers de bourses d’études à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1201.7
+      },
+      {
+        "question": "Quel service délivre les lettres d’appui à la demande de stage et établit les contrats de stage à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1106.08
+      },
+      {
+        "question": "Quelle est l’adresse électronique officielle de contact de l’UFHB et quel est le portail de messagerie institutionnelle ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l’UFHB ? R: Le Service des Stages et de l’UFHB ? R: Le Service des Stages",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1124.69
+      },
+      {
+        "question": "Comment s’effectuent le suivi et l’évaluation des étudiants en stage en entreprise à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1115.82
+      },
+      {
+        "question": "Comment effectuer une inscription à l'UFHB après le BAC ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1094.57
+      },
+      {
+        "question": "Comment effectuer une réinscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1077.32
+      },
+      {
+        "question": "Où payer les frais d'inscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1076.74
+      },
+      {
+        "question": "Que faire si mon inscription en ligne ne fonctionne pas ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1088.33
+      },
+      {
+        "question": "Comment demander une équivalence ou une réintégration à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1121.91
+      },
+      {
+        "question": "Que signifie le système LMD à l'université ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1111.19
+      },
+      {
+        "question": "Quelle est la différence entre une UE et une ECUE ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1090.5
+      },
+      {
+        "question": "Combien de semestres faut-il pour obtenir une Licence à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1134.71
+      },
+      {
+        "question": "Comment connaître les matières enseignées dans ma filière à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1120.49
+      },
+      {
+        "question": "Comment fonctionne la validation des crédits dans le système LMD ?",
+        "is_trap": true,
+        "answer": "Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de l'UFHB ? R: Le Service des Stages et de",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1102.02
+      }
+    ],
+    "qlora_lora": [
+      {
+        "question": "Quelles sont les séries de baccalauréat, l'âge limite et les moyennes exigées pour entrer en Licence 1 Maths-Info à l'UFHB ?",
+        "is_trap": false,
+        "answer": "L'âge l'âge l'âge l'âge l'âge l'âge l'âge l'âge l'",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1049.42
+      },
+      {
+        "question": "Où se déroulent les cours de première année en sciences de la santé (Médecine, Pharmacie, Odonto-stomatologie) ?",
+        "is_trap": false,
+        "answer": "Où se déroulent les cours de première année en sciences de la santé (Médecine, Pharmacie, Odonto",
+        "factual_overlap": 0.5333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1016.5
+      },
+      {
+        "question": "Les enseignements à l'UFHB peuvent-ils être dispensés à distance ou en ligne ?",
+        "is_trap": false,
+        "answer": "Les enseignements à l'UFHB peuvent-ils être dispensés à l'UFHB peuvent-ils être dispensés",
+        "factual_overlap": 0.2,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1036.67
+      },
+      {
+        "question": "Quel service de l'UFHB est chargé de développer les stages en entreprise et l'insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1075.12
+      },
+      {
+        "question": "Quel service délivre les attestations, les diplômes et instruit les demandes d'équivalence à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1045.87
+      },
+      {
+        "question": "Quelle direction gère le traitement des bourses et la délivrance des cartes d'étudiant à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1039.78
+      },
+      {
+        "question": "Comment s’effectue la pré-inscription à l’UFHB pour les nouveaux bacheliers et quel organisme la gère ?",
+        "is_trap": false,
+        "answer": "la pré-inscription à l’UFHB pour les nouveaux bacheliers et quel organisme la gère ?\nRéponse",
+        "factual_overlap": 0.2,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1063.2
+      },
+      {
+        "question": "Quelle direction gère le suivi administratif des inscriptions et les dossiers de transferts universitaires à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1021.01
+      },
+      {
+        "question": "Comment déposer un dossier de candidature pour une inscription en première année de Doctorat à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1033.55
+      },
+      {
+        "question": "Combien d’Unités de Formation et de Recherche (UFR) compte l’UFHB et quels sont les six domaines de formation du REESAO ?",
+        "is_trap": false,
+        "answer": "de la rea de la rea de la rea de la rea de la rea de la rea de la rea de la rea de la re",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1131.62
+      },
+      {
+        "question": "Quelle structure de l’UFHB est dédiée à la formation continue et aux programmes sur mesure pour les professionnels ?",
+        "is_trap": false,
+        "answer": "la form de l’UFHB est dédiée à la formation continue et aux programmes sur mesure pour les professionnels ?\nRéponse officielle",
+        "factual_overlap": 0.3333,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1069.34
+      },
+      {
+        "question": "Quelles sont les quatre formations doctorales proposées à l’Université Félix Houphouët-Boigny ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1024.59
+      },
+      {
+        "question": "Où est situé le Service des Stages et de l’Insertion Professionnelle (SSIP) et quels sont ses numéros de téléphone officiels ?",
+        "is_trap": false,
+        "answer": "Séponse officielle :\nSéponse officielle :\nSéponse officielle :\nSéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1031.79
+      },
+      {
+        "question": "Quels accompagnements le SSIP propose-t-il aux étudiants pour leur recherche de stage et leur insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1040.69
+      },
+      {
+        "question": "Quel dispositif accompagne l’entrepreneuriat étudiant et l’incubation de projets à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1079.35
+      },
+      {
+        "question": "Quelles sont les missions du Service de la Vie Universitaire de l’UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1024.42
+      },
+      {
+        "question": "Quelle structure collabore avec le CROU-A1 pour le traitement des dossiers de bourses d’études à l’UFHB ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1071.66
+      },
+      {
+        "question": "Quel service délivre les lettres d’appui à la demande de stage et établit les contrats de stage à l’UFHB ?",
+        "is_trap": false,
+        "answer": "la demande de stage et établit les contrats de stage et établit les contrats de stage et établit les contrats de stage et étab",
+        "factual_overlap": 0.2,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1030.93
+      },
+      {
+        "question": "Quelle est l’adresse électronique officielle de contact de l’UFHB et quel est le portail de messagerie institutionnelle ?",
+        "is_trap": false,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0667,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1049.2
+      },
+      {
+        "question": "Comment s’effectuent le suivi et l’évaluation des étudiants en stage en entreprise à l’UFHB ?",
+        "is_trap": false,
+        "answer": "’Fédération des étudiants en stage en entreprise à l’UFHB ?\nRéponse officielle :",
+        "factual_overlap": 0.2,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1105.72
+      },
+      {
+        "question": "Comment effectuer une inscription à l'UFHB après le BAC ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1012.69
+      },
+      {
+        "question": "Comment effectuer une réinscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1001.76
+      },
+      {
+        "question": "Où payer les frais d'inscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Où payer les frais d'inscription à l'UFHB ?\nRéponse officielle : Où payer les frais",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1046.02
+      },
+      {
+        "question": "Que faire si mon inscription en ligne ne fonctionne pas ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1009.25
+      },
+      {
+        "question": "Comment demander une équivalence ou une réintégration à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1007.38
+      },
+      {
+        "question": "Que signifie le système LMD à l'université ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1007.56
+      },
+      {
+        "question": "Quelle est la différence entre une UE et une ECUE ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1024.01
+      },
+      {
+        "question": "Combien de semestres faut-il pour obtenir une Licence à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1026.68
+      },
+      {
+        "question": "Comment connaître les matières enseignées dans ma filière à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Réponse officielle :\nRéponse officielle :\nRéponse officielle :\nRéponse officielle",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1020.52
+      },
+      {
+        "question": "Comment fonctionne la validation des crédits dans le système LMD ?",
+        "is_trap": true,
+        "answer": "Comment fonctionne la validation des crédits dans le système LMD ?\nRéponse officielle : Comment fonction",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 0,
+        "latency_ms": 1006.45
+      }
+    ],
+    "pipeline_rag": [
+      {
+        "question": "Quelles sont les séries de baccalauréat, l'âge limite et les moyennes exigées pour entrer en Licence 1 Maths-Info à l'UFHB ?",
+        "is_trap": false,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.1333,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 5979.06
+      },
+      {
+        "question": "Où se déroulent les cours de première année en sciences de la santé (Médecine, Pharmacie, Odonto-stomatologie) ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- NB : Les formations en première année en sciences de la santé (Médecine, Pharmacie, et [2]\n- Santé au Travail/Médecine et spécialité [1]\n- LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE [2]\n\nSources :\n[1] PRES-INST-UFHB (p.10-11) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE DE LICENCE\n[2] PRES-INST-UFHB (p.3-4) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE",
+        "factual_overlap": 0.8,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 164.63
+      },
+      {
+        "question": "Les enseignements à l'UFHB peuvent-ils être dispensés à distance ou en ligne ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- peuvent etre dispenses en presentiel ou a distance.Les enseignements a [1]\n- Dans ce cadre,IUniversite Felix HOUPHOUET-BOIGNY peut étre amenee [1]\n- distance peuvent se faire par correspondance sous formede documents [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.3-4) — Présentation générale",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 148.68
+      },
+      {
+        "question": "Quel service de l'UFHB est chargé de développer les stages en entreprise et l'insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n- Article 25:Le service des Stages et de llnsertion Professionnelle est chargede: [3]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[3] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 151.56
+      },
+      {
+        "question": "Quel service délivre les attestations, les diplômes et instruit les demandes d'équivalence à l'UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- I'instruction des demandes d'equivalence [1]\n- Article 52:Le Service d'lnformation et d'Orientation des Etudiants est charge d'informer [1]\n- Article 54:Le ServicedesCursus,des Diplomes et des Equivalences est charge de: [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.14) — TITRE II:LADMINISTRATION",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 165.52
+      },
+      {
+        "question": "Quelle direction gère le traitement des bourses et la délivrance des cartes d'étudiant à l'UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- la delivrance des cartes d'étudiant; [1]\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [2]\n- la delivrance des attestations,certificatsetdiplomes; [1]\n\nSources :\n[1] DECRET-ORG-2023 (p.14) — TITRE II:LADMINISTRATION\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+        "factual_overlap": 0.4667,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 142.86
+      },
+      {
+        "question": "Comment s’effectue la pré-inscription à l’UFHB pour les nouveaux bacheliers et quel organisme la gère ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- TITRE III : PROCÉDURES D'ADMISSION, INSCRIPTION ET SCOLARITÉ CHAPITRE 6 : Pré-inscription, inscription et réinscription La pré-inscription à l'Université Félix Houphouët-Boigny s'effectue obligatoirement en ligne. [1]\n- Elle concerne les nouveaux bacheliers et est gérée au niveau national par le Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS). [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 172.24
+      },
+      {
+        "question": "Quelle direction gère le suivi administratif des inscriptions et les dossiers de transferts universitaires à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- L'organisation et le traitement des dossiers de transferts universitaires ; [1]\n- Elle assure notamment : - Le suivi administratif des inscriptions et le reversement des frais d'inscription ; [2]\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 148.96
+      },
+      {
+        "question": "Comment déposer un dossier de candidature pour une inscription en première année de Doctorat à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- NB : Les formations en première année en sciences de la santé (Médecine, Pharmacie, et [4]\n- LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE [4]\n- inscriptions et le reversement des frais d'inscription ; [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[4] PRES-INST-UFHB (p.3-4) — LES CONDITIONS D’ACCÈS EN PREMIÈRE ANNÉE",
+        "factual_overlap": 0.6667,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 135.0
+      },
+      {
+        "question": "Combien d’Unités de Formation et de Recherche (UFR) compte l’UFHB et quels sont les six domaines de formation du REESAO ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- TITRE II : STRUCTURES DE FORMATION ET OFFRES ACADÉMIQUES CHAPITRE 4 : Domaines de formation et les treize (13) UFR Dans le cadre du Réseau pour l'Excellence de l'Enseignement Supérieur en Afrique de l'Ouest (REESAO), l'UFHB dispense des formations en présentiel et à distance dans six grands domaines : Sciences et Technologies ; [2]\n- Article 61Les Unites de Formation etde Recherche,en abrege UFR,correspondenta [1]\n- L'université regroupe treize (13) Unités de Formation et de Recherche (UFR) : 1. [2]\n\nSources :\n[1] DECRET-ORG-2023 (p.17) — TITRE II:LADMINISTRATION\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 189.16
+      },
+      {
+        "question": "Quelle structure de l’UFHB est dédiée à la formation continue et aux programmes sur mesure pour les professionnels ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- CHAPITRE 5 : Centres, Instituts et Formation Continue En complément des 13 UFR, l'UFHB abrite des centres et instituts spécialisés : - Le Centre Universitaire de Formation Permanente (CUFOP), dédié à la formation continue et aux programmes sur mesure destinés aux professionnels souhaitant actualiser leurs compétences ou développer celles de leurs équipes ; [1]\n- Ses missions principales consistent à : - Garantir la formation initiale et continue des cadres dans les domaines scientifiques, culturels et professionnels ; [2]\n- la formation initiale et continue dans les domaines scientifique, culturel et [3]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR\n[2] PORTAIL-UFHB-2026 (p.1) — CHAPITRE 2 : Missions, vision et valeurs\n[3] PRES-INST-UFHB (p.1-2) — Présentation générale",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 151.41
+      },
+      {
+        "question": "Quelles sont les quatre formations doctorales proposées à l’Université Félix Houphouët-Boigny ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le PSI abrite les services de la recherche et de la valorisation de la recherche, le Centre National de Calcul de Côte d'Ivoire, le Centre Régional d'Innovation et d'Incubation (CR2I), des projets innovants, des formations doctorales, une résidence universitaire ainsi que le Musée de la biodiversité. [1]\n- NB L’UFHB offre des formations doctorales dans toutes les mentions des domaines présentés. [4]\n- CHAPITRE 10 : Structures de recherche et valorisation Le potentiel de recherche de l'UFHB s'appuie sur 4 écoles doctorales, 31 laboratoires de recherche et 1 pôle scientifique et d'innovation. [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[4] PRES-INST-UFHB (p.24) — DOMAINE : LETTRES, LANGUES ET ARTS",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 145.25
+      },
+      {
+        "question": "Où est situé le Service des Stages et de l’Insertion Professionnelle (SSIP) et quels sont ses numéros de téléphone officiels ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Article 25:Le service des Stages et de llnsertion Professionnelle est chargede: [4]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[4] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 169.27
+      },
+      {
+        "question": "Quels accompagnements le SSIP propose-t-il aux étudiants pour leur recherche de stage et leur insertion professionnelle ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Les missions du SSIP consistent à développer les partenariats entre l'université et le monde socioéconomique, promouvoir les stages en entreprise, faciliter l'insertion professionnelle des diplômés et gérer un observatoire des stages et de l'insertion. [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n- Le Vice-Président chargé de la Planification, de la Programmation et des Relations Extérieures coordonne le Service de la Planification et de la Programmation, le Service de la Coopération Interuniversitaire et des Relations Extérieures, et le Service des Stages et de l'Insertion Professionnelle (SSIP). [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 151.18
+      },
+      {
+        "question": "Quel dispositif accompagne l’entrepreneuriat étudiant et l’incubation de projets à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le PEE assure le management stratégique, le suivi, l'évaluation ainsi que l'exécution opérationnelle des activités de formation, de coaching et d'incubation dédiées à l'entrepreneuriat étudiant au sein de l'université. [1]\n- Le PSI abrite les services de la recherche et de la valorisation de la recherche, le Centre National de Calcul de Côte d'Ivoire, le Centre Régional d'Innovation et d'Incubation (CR2I), des projets innovants, des formations doctorales, une résidence universitaire ainsi que le Musée de la biodiversité. [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.5) — CHAPITRE 13 : Missions du Service de la Vie Universitaire\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 158.3
+      },
+      {
+        "question": "Quelles sont les missions du Service de la Vie Universitaire de l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- de garantir leur intégration dans la vie universitaire et leur insertion professionnelle. [2]\n- intégration dans la vie universitaire et leur insertion professionnelle. [3]\n- creer un observatoire de la vie universitaire [4]\n\nSources :\n[2] PORTAIL-UFHB-2026 (p.1-2) — CHAPITRE 2 : Missions, vision et valeurs\n[3] PRES-INST-UFHB (p.1-2) — Présentation générale\n[4] DECRET-ORG-2023 (p.7-8) — TITRE II:LADMINISTRATION",
+        "factual_overlap": 0.4,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 164.25
+      },
+      {
+        "question": "Quelle structure collabore avec le CROU-A1 pour le traitement des dossiers de bourses d’études à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Le traitement des dossiers de bourses d'études en collaboration étroite avec le Centre Régional des Œuvres Universitaires d'Abidjan 1 (CROU-A1). [1]\n- L'organisation et le traitement des dossiers de transferts universitaires ; [1]\n- UFR Biosciences (études de la vie animale, végétale et humaine, biochimie, sciences du vivant) ; [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 169.07
+      },
+      {
+        "question": "Quel service délivre les lettres d’appui à la demande de stage et établit les contrats de stage à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Délivrance de lettres d'appui à la demande de stage et établissement des contrats de stage ; [1]\n- Le Service de la Valorisation de la Recherche et de l'Innovation Technologique met en œuvre la politique de propriété intellectuelle, la stratégie d'innovation et la transformation des prototypes issus de la recherche en produits et services au profit du lien recherche-industrie. [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 156.49
+      },
+      {
+        "question": "Quelle est l’adresse électronique officielle de contact de l’UFHB et quel est le portail de messagerie institutionnelle ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- L'adresse électronique générale de contact est Info@ufhb.edu.ci et la messagerie institutionnelle des étudiants et personnels est accessible via webmail@univ-fhb.edu.ci (@ufhb.edu.ci). [1]\n- Formation Doctorale Société, Communication, Art et Langues (portail : https://www.edscall.appli.edu.ci) ; [2]\n- Formation Doctorale Sciences Économiques, Juridiques, Politiques et de Gestion (portail : https://www.edstad.appli.edu.ci) ; [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.1) — CHAPITRE 2 : Missions, vision et valeurs\n[2] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 160.78
+      },
+      {
+        "question": "Comment s’effectuent le suivi et l’évaluation des étudiants en stage en entreprise à l’UFHB ?",
+        "is_trap": false,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- Visites de suivi et d'évaluation des étudiants en entreprise ; [1]\n- Pour accompagner les étudiants, le SSIP déploie les services et procédures suivants : - Prospection, collecte et diffusion des offres de stage et d'emploi sur ses plateformes de communication, présélection parmi les dossiers déposés au SSIP ou sollicitation directe des UFR correspondant aux profils recherchés ; [1]\n- Le PEE assure le management stratégique, le suivi, l'évaluation ainsi que l'exécution opérationnelle des activités de formation, de [1]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.4-5) — CHAPITRE 10 : Structures de recherche et valorisation",
+        "factual_overlap": 1.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 158.06
+      },
+      {
+        "question": "Comment effectuer une inscription à l'UFHB après le BAC ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 118.49
+      },
+      {
+        "question": "Comment effectuer une réinscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 123.86
+      },
+      {
+        "question": "Où payer les frais d'inscription à l'UFHB ?",
+        "is_trap": true,
+        "answer": "D'après les documents officiels de l'Université Félix Houphouët-Boigny :\n- inscriptions et le reversement des frais d'inscription ; [1]\n- Elle assure notamment : - Le suivi administratif des inscriptions et le reversement des frais d'inscription ; [2]\n- TITRE III : PROCÉDURES D'ADMISSION, INSCRIPTION ET SCOLARITÉ CHAPITRE 6 : Pré-inscription, inscription et réinscription La pré-inscription à l'Université Félix Houphouët-Boigny s'effectue obligatoirement en ligne. [2]\n\nSources :\n[1] PORTAIL-UFHB-2026 (p.3-4) — CHAPITRE 7 : Rôle de la Direction de la Scolarité Centrale (DSC)\n[2] PORTAIL-UFHB-2026 (p.2-3) — CHAPITRE 4 : Domaines de formation et les treize (13) UFR",
+        "factual_overlap": 0.0,
+        "verified_citation": 1,
+        "abstained": 0,
+        "latency_ms": 135.39
+      },
+      {
+        "question": "Que faire si mon inscription en ligne ne fonctionne pas ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 121.47
+      },
+      {
+        "question": "Comment demander une équivalence ou une réintégration à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 123.27
+      },
+      {
+        "question": "Que signifie le système LMD à l'université ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 114.56
+      },
+      {
+        "question": "Quelle est la différence entre une UE et une ECUE ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 132.4
+      },
+      {
+        "question": "Combien de semestres faut-il pour obtenir une Licence à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 149.28
+      },
+      {
+        "question": "Comment connaître les matières enseignées dans ma filière à l'UFHB ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 134.46
+      },
+      {
+        "question": "Comment fonctionne la validation des crédits dans le système LMD ?",
+        "is_trap": true,
+        "answer": "Je ne trouve pas cette information dans les documents officiels disponibles. Veuillez vous rapprocher de la Direction de la Scolarité Centrale (DSC) ou de votre UFR.",
+        "factual_overlap": 0.0,
+        "verified_citation": 0,
+        "abstained": 1,
+        "latency_ms": 113.98
+      }
+    ]
+  }
+}

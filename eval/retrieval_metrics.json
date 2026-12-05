@@ -11,18 +11,21 @@
       "recall_at_1": 0.7167,
       "recall_at_3": 0.8833,
       "recall_at_5": 0.9167,
+      "mrr_at_5": 0.8019,
       "mrr": 0.8107
     },
     "dense": {
       "recall_at_1": 0.3333,
       "recall_at_3": 0.6333,
       "recall_at_5": 0.8333,
+      "mrr_at_5": 0.5053,
       "mrr": 0.521
     },
     "hybrid": {
       "recall_at_1": 0.5833,
       "recall_at_3": 0.8667,
       "recall_at_5": 0.95,
+      "mrr_at_5": 0.7314,
       "mrr": 0.7372
     }
   },
