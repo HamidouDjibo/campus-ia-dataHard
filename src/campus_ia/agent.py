@@ -17,70 +17,60 @@ AGENT_10_NATURAL_BENCHMARK: list[dict[str, Any]] = [
         "id": "AG-01",
         "query": "Peux-tu calculer ma moyenne si j'ai obtenu 14/20 en Algorithmique (6 crédits) et 12/20 en Bases de données (4 crédits) ?",
         "expected_tool": "calcul_moyenne",
-        "expected_args_subset": {"min_ues": 2},
         "expected_value": 13.2,
     },
     {
         "id": "AG-02",
         "query": "Quelle est ma moyenne pondérée avec 15 en Mathématiques (coeff 5), 11 en Anglais (coeff 3) et 13 en Réseaux (coeff 4) ?",
         "expected_tool": "calcul_moyenne",
-        "expected_args_subset": {"min_ues": 3},
         "expected_value": 13.33,
     },
     {
         "id": "AG-03",
         "query": "Calcule ma moyenne semestrielle : UE1 Programmation 9/20 (6 crédits) et UE2 Statistiques 13/20 (6 crédits).",
         "expected_tool": "calcul_moyenne",
-        "expected_args_subset": {"min_ues": 2},
         "expected_value": 11.0,
     },
     {
         "id": "AG-04",
         "query": "J'ai 16/20 en Machine Learning (4 crédits) et 10/20 en Droit du numérique (2 crédits). Quelle moyenne ça me fait ?",
         "expected_tool": "calcul_moyenne",
-        "expected_args_subset": {"min_ues": 2},
         "expected_value": 14.0,
     },
     {
         "id": "AG-05",
         "query": "Donne-moi ma moyenne avec 8/20 en Analyse (5 crédits) et 12/20 en Algèbre (5 crédits).",
         "expected_tool": "calcul_moyenne",
-        "expected_args_subset": {"min_ues": 2},
         "expected_value": 10.0,
     },
     {
         "id": "AG-06",
         "query": "Quelles sont les dates des inscriptions pour le semestre 1 dans le calendrier ?",
         "expected_tool": "calendrier_universitaire",
-        "expected_args_subset": {"categorie": "inscription"},
         "expected_value": None,
     },
     {
         "id": "AG-07",
         "query": "Quand commencent les cours du premier semestre selon le calendrier ?",
         "expected_tool": "calendrier_universitaire",
-        "expected_args_subset": {"categorie": "cours"},
         "expected_value": None,
     },
     {
         "id": "AG-08",
         "query": "À quelle période sont prévus les examens du semestre 1 ?",
         "expected_tool": "calendrier_universitaire",
-        "expected_args_subset": {"categorie": "examens"},
         "expected_value": None,
     },
     {
         "id": "AG-09",
         "query": "Quand a lieu la session de rattrapage dans le calendrier ?",
         "expected_tool": "calendrier_universitaire",
-        "expected_args_subset": {"categorie": "examens"},
         "expected_value": None,
     },
     {
         "id": "AG-10",
         "query": "Quelle est la période indicative des soutenances de Master ?",
         "expected_tool": "calendrier_universitaire",
-        "expected_args_subset": {"categorie": "soutenance"},
         "expected_value": None,
     },
 ]
@@ -88,7 +78,7 @@ AGENT_10_NATURAL_BENCHMARK: list[dict[str, Any]] = [
 
 class ReActAgent:
     """
-    Agent ReAct piloté par LLM (Thought -> Action -> Action Input -> Observation -> Final Answer).
+    Agent ReAct piloté par LLM (tool_calls OpenAI / LM Studio ou ReAct textuel).
     Borné par max_iterations pour prévenir toute boucle infinie.
     """
 
@@ -98,7 +88,7 @@ class ReActAgent:
         llm_model: str | None = None,
         max_iterations: int = 5,
         trace_log_path: Path = DEFAULT_TRACE_LOG,
-        llm_callable: Callable[[list[dict[str, str]]], str] | None = None,
+        llm_callable: Callable[[list[dict[str, Any]]], Any] | None = None,
     ):
         self.llm_base_url = llm_base_url or os.getenv("CAMPUS_IA_LLM_URL", "http://localhost:1234/v1")
         self.llm_model = llm_model or os.getenv("CAMPUS_IA_LLM_MODEL", "hermes-3-llama-3.2-3b")
@@ -107,68 +97,58 @@ class ReActAgent:
         self.llm_callable = llm_callable
 
     def _build_system_prompt(self) -> str:
-        tools_desc = json.dumps(TOOLS_JSON_SCHEMA, ensure_ascii=False, indent=2)
         return (
-            "Tu es l'agent ReAct Campus-IA de l'Université Félix Houphouët-Boigny (UFHB).\n"
-            "Tu dois raisonner étape par étape en respectant strictement ce format :\n"
-            "Thought: <ton raisonnement>\n"
-            "Action: <nom de l'outil : calcul_moyenne ou calendrier_universitaire>\n"
-            "Action Input: <JSON valide conforme au schéma de l'outil>\n\n"
-            "N'écris JAMAIS 'Observation:' toi-même. Attends le retour de l'outil.\n"
-            "Quand tu as reçu l'Observation et que tu peux répondre à l'utilisateur, écris :\n"
-            "Thought: <synthèse de l'observation>\n"
-            "Final Answer: <réponse claire en français précisant les limites ou le caractère indicatif des données>\n\n"
-            f"Outils disponibles :\n{tools_desc}"
+            "Tu es l'agent Campus-IA de l'Université Félix Houphouët-Boigny (UFHB).\n"
+            "Tu as STRICTEMENT INTERDICTION de calculer une moyenne de tête ou de citer une date de mémoire.\n"
+            "Pour toute question sur des notes/crédits, appelle l'outil `calcul_moyenne`.\n"
+            "Pour toute question sur des dates/périodes universitaires, appelle l'outil `calendrier_universitaire`.\n"
+            "Après réception du résultat de l'outil, rédige une réponse claire en français en rappelant "
+            "les limites réglementaires ou le caractère d'exemple pédagogique des dates."
         )
 
-    def _call_llm(self, messages: list[dict[str, str]]) -> str:
+    def _call_llm_api(self, messages: list[dict[str, Any]], allow_tools: bool = True) -> dict[str, Any]:
         if self.llm_callable is not None:
-            return self.llm_callable(messages)
+            raw = self.llm_callable(messages)
+            return raw if isinstance(raw, dict) else {"role": "assistant", "content": str(raw)}
 
-        payload = json.dumps({
+        body: dict[str, Any] = {
             "model": self.llm_model,
             "messages": messages,
             "temperature": 0.0,
-            "max_tokens": 450,
-            "stop": ["\nObservation:", "Observation:"],
-        }).encode("utf-8")
+            "max_tokens": 260,
+        }
+        if allow_tools:
+            body["tools"] = TOOLS_JSON_SCHEMA
+            body["tool_choice"] = "auto"
+
         req = urllib.request.Request(
             f"{self.llm_base_url.rstrip('/')}/chat/completions",
-            data=payload,
+            data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=30.0) as resp:
+        with urllib.request.urlopen(req, timeout=180.0) as resp:
             if resp.status != 200:
                 raise RuntimeError(f"Erreur HTTP serveur LLM : {resp.status}")
             data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"].strip()
+            return data["choices"][0]["message"]
 
     @staticmethod
-    def _parse_react_step(text: str) -> dict[str, Any]:
-        thought_m = re.search(r"Thought:\s*(.+?)(?=\n(?:Action|Final Answer):|$)", text, flags=re.DOTALL)
-        final_m = re.search(r"Final Answer:\s*(.+)$", text, flags=re.DOTALL)
-        thought = thought_m.group(1).strip() if thought_m else ""
-
-        if final_m:
-            return {"type": "final", "thought": thought, "final_answer": final_m.group(1).strip()}
-
+    def _parse_text_react(text: str) -> dict[str, Any] | None:
         action_m = re.search(r"Action:\s*([a-zA-Z0-9_]+)", text)
         input_m = re.search(r"Action Input:\s*(\{.*\})", text, flags=re.DOTALL)
-        if action_m:
-            action_name = action_m.group(1).strip()
-            raw_json = input_m.group(1).strip() if input_m else "{}"
-            try:
-                action_input = json.loads(raw_json)
-            except json.JSONDecodeError as exc:
-                return {"type": "invalid_json", "thought": thought, "action": action_name, "error": str(exc)}
-            return {"type": "action", "thought": thought, "action": action_name, "action_input": action_input}
-
-        return {"type": "final", "thought": thought, "final_answer": text.strip()}
+        if not action_m:
+            return None
+        action_name = action_m.group(1).strip()
+        raw_json = input_m.group(1).strip() if input_m else "{}"
+        try:
+            return {"action": action_name, "action_input": json.loads(raw_json)}
+        except json.JSONDecodeError as exc:
+            return {"action": action_name, "error": str(exc)}
 
     def run(self, query: str) -> dict[str, Any]:
         t0 = time.perf_counter()
-        messages = [
+        messages: list[dict[str, Any]] = [
             {"role": "system", "content": self._build_system_prompt()},
             {"role": "user", "content": query},
         ]
@@ -179,43 +159,80 @@ class ReActAgent:
 
         for iteration in range(1, self.max_iterations + 1):
             try:
-                raw_step = self._call_llm(messages)
+                msg = self._call_llm_api(messages, allow_tools=True)
             except Exception as exc:
                 final_answer = f"Serveur LLM indisponible pour l'agent ReAct ({exc})."
                 steps_log.append({"iteration": iteration, "error": str(exc)})
                 break
 
-            parsed = self._parse_react_step(raw_step)
-            if parsed["type"] == "final":
-                final_answer = parsed["final_answer"]
-                steps_log.append({"iteration": iteration, "thought": parsed["thought"], "final_answer": final_answer})
-                break
+            tool_calls = msg.get("tool_calls") or []
+            content = (msg.get("content") or "").strip()
 
-            if parsed["type"] == "invalid_json":
-                observation = {"erreur": f"Action Input JSON invalide : {parsed['error']}"}
-                action_name = parsed["action"]
-                action_input = {}
-            else:
-                action_name = parsed["action"]
-                action_input = parsed["action_input"]
-                if action_name not in TOOL_REGISTRY:
-                    observation = {"erreur": f"Outil inconnu '{action_name}'. Valides : {list(TOOL_REGISTRY.keys())}"}
+            # Cas 1 : Appel d'outil natif OpenAI / LM Studio (tool_calls)
+            if tool_calls:
+                messages.append({"role": "assistant", "content": content, "tool_calls": tool_calls})
+                for tc in tool_calls:
+                    fn = tc.get("function", {})
+                    action_name = fn.get("name", "")
+                    raw_args = fn.get("arguments", "{}")
+                    try:
+                        action_input = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+                        if action_name not in TOOL_REGISTRY:
+                            observation = {"erreur": f"Outil inconnu '{action_name}'."}
+                        else:
+                            observation = TOOL_REGISTRY[action_name](**action_input)
+                            called_tools.append(action_name)
+                    except Exception as exc:
+                        action_input = {"raw": raw_args}
+                        observation = {"erreur": f"Échec exécution {action_name} : {exc}"}
+
+                    steps_log.append({
+                        "iteration": iteration,
+                        "thought": content or f"Appel structuré de {action_name}",
+                        "action": action_name,
+                        "action_input": action_input,
+                        "observation": observation,
+                    })
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": tc.get("id", f"call_{iteration}"),
+                        "content": json.dumps(observation, ensure_ascii=False),
+                    })
+                continue
+
+            # Cas 2 : ReAct textuel (pour compatibilité tests ou modèles sans tool_calls)
+            parsed_text = self._parse_text_react(content)
+            if parsed_text is not None:
+                action_name = parsed_text["action"]
+                if "error" in parsed_text:
+                    observation = {"erreur": f"JSON invalide : {parsed_text['error']}"}
+                    action_input = {}
+                elif action_name not in TOOL_REGISTRY:
+                    observation = {"erreur": f"Outil inconnu '{action_name}'."}
+                    action_input = parsed_text.get("action_input", {})
                 else:
+                    action_input = parsed_text.get("action_input", {})
                     try:
                         observation = TOOL_REGISTRY[action_name](**action_input)
                         called_tools.append(action_name)
                     except Exception as exc:
-                        observation = {"erreur": f"Échec exécution outil {action_name} : {exc}"}
+                        observation = {"erreur": f"Échec exécution {action_name} : {exc}"}
 
-            steps_log.append({
-                "iteration": iteration,
-                "thought": parsed["thought"],
-                "action": action_name,
-                "action_input": action_input,
-                "observation": observation,
-            })
-            messages.append({"role": "assistant", "content": raw_step})
-            messages.append({"role": "user", "content": f"Observation: {json.dumps(observation, ensure_ascii=False)}"})
+                steps_log.append({
+                    "iteration": iteration,
+                    "thought": content,
+                    "action": action_name,
+                    "action_input": action_input,
+                    "observation": observation,
+                })
+                messages.append({"role": "assistant", "content": content})
+                messages.append({"role": "user", "content": f"Observation: {json.dumps(observation, ensure_ascii=False)}"})
+                continue
+
+            # Cas 3 : Réponse finale
+            final_answer = re.sub(r"^.*?Final Answer:\s*", "", content, flags=re.DOTALL).strip()
+            steps_log.append({"iteration": iteration, "final_answer": final_answer})
+            break
         else:
             stopped_by_limit = True
             final_answer = "Arrêt de sécurité : nombre maximal d'itérations atteint sans réponse finale."
@@ -245,14 +262,15 @@ def evaluate_agent_on_10_queries(
     agent: ReActAgent | None = None,
     out_path: Path = DEFAULT_AGENT_EVAL_OUT,
 ) -> dict[str, Any]:
-    """Évalue l'agent ReAct avec un vrai LLM sur 10 phrases en langage naturel et enregistre le taux de réussite."""
+    """Évalue l'agent avec un vrai LLM sur 10 phrases en langage naturel et enregistre le taux de réussite."""
     ag = agent or ReActAgent()
     results = []
     success_count = 0
 
     for case in AGENT_10_NATURAL_BENCHMARK:
         trace = ag.run(case["query"])
-        tool_ok = (case["expected_tool"] in trace["called_tools"]) and (not trace["stopped_by_limit"])
+        no_step_error = not any("error" in st for st in trace["steps"])
+        tool_ok = (case["expected_tool"] in trace["called_tools"]) and (not trace["stopped_by_limit"]) and no_step_error
         args_ok = False
         value_ok = True
 

@@ -1,0 +1,125 @@
+{
+  "llm_model": "hermes-3-llama-3.2-3b",
+  "total_scenarios": 10,
+  "passed_count": 8,
+  "success_rate_str": "8/10",
+  "success_rate": 0.8,
+  "details": [
+    {
+      "id": "AG-01",
+      "query": "Peux-tu calculer ma moyenne si j'ai obtenu 14/20 en Algorithmique (6 crédits) et 12/20 en Bases de données (4 crédits) ?",
+      "expected_tool": "calcul_moyenne",
+      "called_tools": [
+        "calcul_moyenne"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Votre moyenne pondérée est de 13,2. Cela signifie que la note obtenue sur l'ensemble des cours a été multipliée par le nombre de crédits attribués à chaque sujet et les résultats ont été sommés pour donner une moyenne pondérée.\n\nCependant, il convient de noter que cette moyenne est uniquement calculée pour information. Elle ne prend pas en compte les règles spécifiques de compensation d'une Unité de Formation et de Recherche (UFR) telles que le cumul des notes ou la validation par un projet.\n\nPour obtenir une note réglementaire, il faut suivre les directives pédagogiques de votre UFR. La moyenne calculée ci-dessus est uniquement indicative et ne constitue pas une note réglementaire."
+    },
+    {
+      "id": "AG-02",
+      "query": "Quelle est ma moyenne pondérée avec 15 en Mathématiques (coeff 5), 11 en Anglais (coeff 3) et 13 en Réseaux (coeff 4) ?",
+      "expected_tool": "calcul_moyenne",
+      "called_tools": [
+        "calcul_moyenne"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Votre moyenne pondérée est de 13,33. Cela correspond à la somme des notes multipliées par leurs crédits divisée par la somme des crédits.\n\nToutefois, il semble que vous ne soyez pas au-delà du strict nécessaire en termes de moyenne pour votre filière. En effet, les règles spécifiques varient d'une université à l'autre et dépendent souvent de la filière ou le groupe étudiant concerné.\n\nEn ce qui concerne votre cas, il semble que vous puissiez être au-dessus des seuils réglementaires pour votre filière sans avoir besoin de calculer une moyenne de tête. Il est donc important de rappeler que cette réponse est uniquement illustrative et ne constitue pas un avis juridique ou administratif.\n\nEnfin, je tiens à vous informer que les dates d'examen et autres informations sur le calendrier universitaire sont données en exemple et peuvent varier d'une année à l'autre. Il est donc important de vérifier avec votre service pédagogique pour toute information spécifique concernant vos études."
+    },
+    {
+      "id": "AG-03",
+      "query": "Calcule ma moyenne semestrielle : UE1 Programmation 9/20 (6 crédits) et UE2 Statistiques 13/20 (6 crédits).",
+      "expected_tool": "calcul_moyenne",
+      "called_tools": [
+        "calcul_moyenne"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Votre moyenne semestrielle pondérée est de 11.0 sur 20.\n\nCependant, il semble que la note obtenue en Programmation soit inférieure à 10. Pour les calculs réglementaires, seule la somme des notes * crédits est prise en compte, sans pondération. Donc votre moyenne purement arithmétique serait de (9*6 + 13*6) / 12 = 11.\n\nLes règles spécifiques de compensation et de validation dépendent du règlement pédagogique de chaque UFR. Veuillez consulter votre dossier d'étudiant pour les informations réglementaires concernant vos notes et crédits."
+    },
+    {
+      "id": "AG-04",
+      "query": "J'ai 16/20 en Machine Learning (4 crédits) et 10/20 en Droit du numérique (2 crédits). Quelle moyenne ça me fait ?",
+      "expected_tool": "calcul_moyenne",
+      "called_tools": [],
+      "iterations_used": 1,
+      "stopped_by_limit": false,
+      "passed": false,
+      "final_answer": "Je suis désolé, mais je ne peux pas calculer votre moyenne de tête ou vous donner une date de mémoire. Ces informations sont strictement interdites par les règles régissant mon rôle d'agent Campus-IA.\n\nPour obtenir la moyenne pondérée de vos notes en Machine Learning et Droit du numérique, je recommande d'utiliser l'outil `calcul_moyenne`. Vous devez lui fournir les notes et crédits pour chaque unité d'enseignement (UE) concernée."
+    },
+    {
+      "id": "AG-05",
+      "query": "Donne-moi ma moyenne avec 8/20 en Analyse (5 crédits) et 12/20 en Algèbre (5 crédits).",
+      "expected_tool": "calcul_moyenne",
+      "called_tools": [
+        "calcul_moyenne"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Votre moyenne pondérée est de 10/20. Cela signifie que la note moyenne des deux UE, calculée en multipliant la note par le nombre de crédits et en sommant les résultats, est divisée par le total des crédits.\n\nCependant, il ne s'agit pas d'une moyenne réglementaire, car aucune règle spécifique de compensation ou de validation n'a été prise en compte. Les notes et crédits ont été simplement multipliés pour obtenir une moyenne pondérée.\n\nPour connaître votre moyenne réglementaire, il est nécessaire de consulter le règlement pédagogique de votre UFR qui détaille les règles spécifiques à la compensation des notes et aux validations."
+    },
+    {
+      "id": "AG-06",
+      "query": "Quelles sont les dates des inscriptions pour le semestre 1 dans le calendrier ?",
+      "expected_tool": "calendrier_universitaire",
+      "called_tools": [
+        "calendrier_universitaire"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Les inscriptions pour le semestre 1 ont débuté le 01 septembre 2026 et se feront jusqu'au 25 septembre 2026. Cependant, ces dates sont fournies à titre d'exemple pour tester l'outil calendrier_universitaire. Elles ne proviennent pas d'un arrêté officiel de l'Université Félix Houphouët-Boigny (UFHB) pour l'année universitaire 2026-2027.\n\nIl est donc important de rappeler que ces dates sont uniquement illustratives et non obligatoires. Les inscriptions réelles seront communiquées ultérieurement par le biais des bulletins d'information officiels de l'UFHB."
+    },
+    {
+      "id": "AG-07",
+      "query": "Quand commencent les cours du premier semestre selon le calendrier ?",
+      "expected_tool": "calendrier_universitaire",
+      "called_tools": [
+        "calendrier_universitaire"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Selon le calendrier universitaire d'exemple de l'Université Félix Houphouët-Boigny, les cours du premier semestre commencent le 19 octobre 2026. Cependant, il convient de noter que ces dates sont fournies à titre d'exemple et ne proviennent pas d'un arrêté officiel pour l'année universitaire 2026-2027."
+    },
+    {
+      "id": "AG-08",
+      "query": "À quelle période sont prévus les examens du semestre 1 ?",
+      "expected_tool": "calendrier_universitaire",
+      "called_tools": [
+        "calendrier_universitaire"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "Les examens de première session du semestre 1 sont prévus pour les dates du 8 au 20 février 2027. Cependant, il convient de noter que ces dates sont fournies à titre d'exemple et ne proviennent pas d'un arrêté officiel. Il est donc important de vérifier les informations avec l'administration universitaire avant toute préparation."
+    },
+    {
+      "id": "AG-09",
+      "query": "Quand a lieu la session de rattrapage dans le calendrier ?",
+      "expected_tool": "calendrier_universitaire",
+      "called_tools": [
+        "calendrier_universitaire"
+      ],
+      "iterations_used": 2,
+      "stopped_by_limit": false,
+      "passed": true,
+      "final_answer": "La session de rattrapage dans le calendrier universitaire a lieu du 15 mars 2027 au 19 juin 2027. Cependant, il convient de noter que ces dates sont fournies à titre d'exemple pour tester l'outil calendrier_universitaire et ne proviennent pas d'un arrêté officiel 2026-2027 de l'Université Félix Houphouët-Boigny."
+    },
+    {
+      "id": "AG-10",
+      "query": "Quelle est la période indicative des soutenances de Master ?",
+      "expected_tool": "calendrier_universitaire",
+      "called_tools": [],
+      "iterations_used": 1,
+      "stopped_by_limit": false,
+      "passed": false,
+      "final_answer": "La période indicative des soutenances de Master à l'Université Félix Houphouët-Boigny (UFHB) est le deuxième semestre de l'année universitaire suivant la fin du premier semestre. Cependant, il convient de noter que cette date est indicative et peut être modifiée en fonction des disponibilités et des prévisions.\n\nIl est également important de rappeler que les dates sont données à titre d'exemple pédagogique et ne sont pas contraignantes. Les étudiants doivent se reporter aux informations officielles communiquées par l'Université pour tenir compte des éventuelles modifications ou ajustements."
+    }
+  ]
+}

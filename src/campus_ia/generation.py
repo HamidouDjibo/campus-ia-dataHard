@@ -271,7 +271,7 @@ class CampusRAGGenerator:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=30.0) as resp:
+        with urllib.request.urlopen(req, timeout=180.0) as resp:
             if resp.status != 200:
                 raise RuntimeError(f"HTTP {resp.status}")
             data = json.loads(resp.read().decode("utf-8"))
@@ -283,7 +283,7 @@ class CampusRAGGenerator:
             return False, "Aucune citation [n] valide dans la réponse."
 
         src_block = "\n\n".join(
-            f"[{s.index}] ({s.doc_id}, p.{s.page_start}-{s.page_end}) : {s.text}"
+            f"[{s.index}] ({s.doc_id}, p.{s.page_start}-{s.page_end}) : {s.text[:550]}"
             for s in sources[:5]
         )
         judge_user = (
@@ -304,7 +304,7 @@ class CampusRAGGenerator:
     def answer(
         self,
         question: str,
-        top_k: int = 5,
+        top_k: int = 3,
         retrieval_mode: str = "hybrid",
         run_llm_judge: bool = False,
     ) -> RAGResponse:
@@ -357,7 +357,7 @@ class CampusRAGGenerator:
         # 4. Génération réelle par LLM local
         sources = self._build_sources(retrieved)
         context_blocks = [
-            f"[{src.index}] ({src.doc_id}, p.{src.page_start}-{src.page_end} — {src.section}) :\n{ch['text']}"
+            f"[{src.index}] ({src.doc_id}, p.{src.page_start}-{src.page_end} — {src.section}) :\n{ch['text'][:650]}"
             for ch, src in zip(retrieved[:5], sources[:5])
         ]
         user_prompt = (
