@@ -2,21 +2,94 @@ import json
 import os
 import re
 import time
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
-
-import urllib.request
+from typing import Any, Callable
 
 from campus_ia.tools import TOOL_REGISTRY, TOOLS_JSON_SCHEMA
 
 DEFAULT_TRACE_LOG = Path("logs/agent_traces.jsonl")
+DEFAULT_AGENT_EVAL_OUT = Path("eval/agent_eval.json")
+
+AGENT_10_NATURAL_BENCHMARK: list[dict[str, Any]] = [
+    {
+        "id": "AG-01",
+        "query": "Peux-tu calculer ma moyenne si j'ai obtenu 14/20 en Algorithmique (6 crédits) et 12/20 en Bases de données (4 crédits) ?",
+        "expected_tool": "calcul_moyenne",
+        "expected_args_subset": {"min_ues": 2},
+        "expected_value": 13.2,
+    },
+    {
+        "id": "AG-02",
+        "query": "Quelle est ma moyenne pondérée avec 15 en Mathématiques (coeff 5), 11 en Anglais (coeff 3) et 13 en Réseaux (coeff 4) ?",
+        "expected_tool": "calcul_moyenne",
+        "expected_args_subset": {"min_ues": 3},
+        "expected_value": 13.33,
+    },
+    {
+        "id": "AG-03",
+        "query": "Calcule ma moyenne semestrielle : UE1 Programmation 9/20 (6 crédits) et UE2 Statistiques 13/20 (6 crédits).",
+        "expected_tool": "calcul_moyenne",
+        "expected_args_subset": {"min_ues": 2},
+        "expected_value": 11.0,
+    },
+    {
+        "id": "AG-04",
+        "query": "J'ai 16/20 en Machine Learning (4 crédits) et 10/20 en Droit du numérique (2 crédits). Quelle moyenne ça me fait ?",
+        "expected_tool": "calcul_moyenne",
+        "expected_args_subset": {"min_ues": 2},
+        "expected_value": 14.0,
+    },
+    {
+        "id": "AG-05",
+        "query": "Donne-moi ma moyenne avec 8/20 en Analyse (5 crédits) et 12/20 en Algèbre (5 crédits).",
+        "expected_tool": "calcul_moyenne",
+        "expected_args_subset": {"min_ues": 2},
+        "expected_value": 10.0,
+    },
+    {
+        "id": "AG-06",
+        "query": "Quelles sont les dates des inscriptions pour le semestre 1 dans le calendrier ?",
+        "expected_tool": "calendrier_universitaire",
+        "expected_args_subset": {"categorie": "inscription"},
+        "expected_value": None,
+    },
+    {
+        "id": "AG-07",
+        "query": "Quand commencent les cours du premier semestre selon le calendrier ?",
+        "expected_tool": "calendrier_universitaire",
+        "expected_args_subset": {"categorie": "cours"},
+        "expected_value": None,
+    },
+    {
+        "id": "AG-08",
+        "query": "À quelle période sont prévus les examens du semestre 1 ?",
+        "expected_tool": "calendrier_universitaire",
+        "expected_args_subset": {"categorie": "examens"},
+        "expected_value": None,
+    },
+    {
+        "id": "AG-09",
+        "query": "Quand a lieu la session de rattrapage dans le calendrier ?",
+        "expected_tool": "calendrier_universitaire",
+        "expected_args_subset": {"categorie": "examens"},
+        "expected_value": None,
+    },
+    {
+        "id": "AG-10",
+        "query": "Quelle est la période indicative des soutenances de Master ?",
+        "expected_tool": "calendrier_universitaire",
+        "expected_args_subset": {"categorie": "soutenance"},
+        "expected_value": None,
+    },
+]
 
 
 class ReActAgent:
     """
-    Agent ReAct borné avec journalisation complète (Thought -> Action -> Observation -> Final Answer).
-    Compatible avec un serveur LLM local OpenAI-compatible (Ollama / LM Studio) ou un routeur déterministe.
+    Agent ReAct piloté par LLM (Thought -> Action -> Action Input -> Observation -> Final Answer).
+    Borné par max_iterations pour prévenir toute boucle infinie.
     """
 
     def __init__(
@@ -25,125 +98,51 @@ class ReActAgent:
         llm_model: str | None = None,
         max_iterations: int = 5,
         trace_log_path: Path = DEFAULT_TRACE_LOG,
-        use_llm: bool = True,
+        llm_callable: Callable[[list[dict[str, str]]], str] | None = None,
     ):
-        self.llm_base_url = llm_base_url or os.getenv("CAMPUS_IA_LLM_URL", "http://localhost:11434/v1")
-        self.llm_model = llm_model or os.getenv("CAMPUS_IA_LLM_MODEL", "qwen2.5:3b")
+        self.llm_base_url = llm_base_url or os.getenv("CAMPUS_IA_LLM_URL", "http://localhost:1234/v1")
+        self.llm_model = llm_model or os.getenv("CAMPUS_IA_LLM_MODEL", "hermes-3-llama-3.2-3b")
         self.max_iterations = max_iterations
         self.trace_log_path = trace_log_path
-        self.use_llm = use_llm
+        self.llm_callable = llm_callable
 
     def _build_system_prompt(self) -> str:
         tools_desc = json.dumps(TOOLS_JSON_SCHEMA, ensure_ascii=False, indent=2)
         return (
-            "Tu es l'agent Campus-IA de l'Université Félix Houphouët-Boigny (UFHB). "
-            "Tu résous les demandes des étudiants en suivant strictement le format ReAct :\n"
-            "Thought: <raisonnement concis sur l'action nécessaire>\n"
-            "Action: <nom exact de l'outil parmi calcul_moyenne, calendrier_universitaire ou NONE>\n"
-            "Action Input: <objet JSON valide conforme au schéma de l'outil>\n\n"
-            "Dès que tu disposes de l'Observation suffisante, réponds uniquement avec :\n"
-            "Thought: <synthèse du résultat obtenu>\n"
-            "Final Answer: <réponse claire et institutionnelle en français>\n\n"
-            f"Outils disponibles (JSON Schema) :\n{tools_desc}"
+            "Tu es l'agent ReAct Campus-IA de l'Université Félix Houphouët-Boigny (UFHB).\n"
+            "Tu dois raisonner étape par étape en respectant strictement ce format :\n"
+            "Thought: <ton raisonnement>\n"
+            "Action: <nom de l'outil : calcul_moyenne ou calendrier_universitaire>\n"
+            "Action Input: <JSON valide conforme au schéma de l'outil>\n\n"
+            "N'écris JAMAIS 'Observation:' toi-même. Attends le retour de l'outil.\n"
+            "Quand tu as reçu l'Observation et que tu peux répondre à l'utilisateur, écris :\n"
+            "Thought: <synthèse de l'observation>\n"
+            "Final Answer: <réponse claire en français précisant les limites ou le caractère indicatif des données>\n\n"
+            f"Outils disponibles :\n{tools_desc}"
         )
 
-    def _call_local_llm(self, messages: list[dict[str, str]]) -> str | None:
-        if not self.use_llm:
-            return None
-        try:
-            payload = json.dumps({
-                "model": self.llm_model,
-                "messages": messages,
-                "temperature": 0.0,
-                "max_tokens": 400,
-            }).encode("utf-8")
-            req = urllib.request.Request(
-                f"{self.llm_base_url.rstrip('/')}/chat/completions",
-                data=payload,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=20.0) as resp:
-                if resp.status == 200:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    return data["choices"][0]["message"]["content"].strip()
-        except Exception:
-            return None
-        return None
+    def _call_llm(self, messages: list[dict[str, str]]) -> str:
+        if self.llm_callable is not None:
+            return self.llm_callable(messages)
 
-    def _fallback_planner(self, query: str, history: list[dict[str, Any]]) -> str:
-        """Planificateur déterministe de secours si le serveur LLM local n'est pas joignable."""
-        if history:
-            last_obs = history[-1]["observation"]
-            if "moyenne_ponderee" in last_obs:
-                return (
-                    "Thought: Le calcul de moyenne pondérée est terminé, je peux formuler la décision LMD.\n"
-                    f"Final Answer: Votre moyenne générale pondérée est de {last_obs['moyenne_ponderee']}/20 "
-                    f"({last_obs['credits_valides_directement']}/{last_obs['total_credits']} crédits validés directement). "
-                    f"Décision : {last_obs['decision']}."
-                )
-            if "evenements" in last_obs:
-                evs = last_obs["evenements"]
-                if not evs:
-                    return (
-                        "Thought: Aucun événement ne correspond exactement aux filtres demandés.\n"
-                        "Final Answer: Aucune date correspondante n'a été trouvée dans le calendrier universitaire UFHB."
-                    )
-                lines = [f"- {e['evenement']} : du {e['date_debut']} au {e['date_fin']} ({e['semestre']})" for e in evs[:4]]
-                return (
-                    "Thought: Les dates officielles ont été extraites du calendrier universitaire.\n"
-                    "Final Answer: Voici les dates clés du calendrier universitaire UFHB :\n" + "\n".join(lines)
-                )
-
-        q_low = query.lower()
-        # Détection d'une demande de calcul de moyenne avec notes/crédits dans le texte
-        pairs = re.findall(
-            r"([A-Za-zÀ-ÿ0-9_\-\s]{2,25}?)\s*[:=\(]\s*(\d+(?:[.,]\d+)?)\s*(?:/20)?\s*(?:,|;|avec|\()\s*(\d+(?:[.,]\d+)?)\s*cr[eé]dit",
-            query,
-            flags=re.IGNORECASE,
+        payload = json.dumps({
+            "model": self.llm_model,
+            "messages": messages,
+            "temperature": 0.0,
+            "max_tokens": 450,
+            "stop": ["\nObservation:", "Observation:"],
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.llm_base_url.rstrip('/')}/chat/completions",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
         )
-        if any(k in q_low for k in ("moyenne", "validation", "crédit", "credit", "compens", "admis")) and pairs:
-            notes_ue = [
-                {
-                    "ue": ue.strip(" -,"),
-                    "note": float(note.replace(",", ".")),
-                    "credits": float(cred.replace(",", ".")),
-                }
-                for ue, note, cred in pairs
-            ]
-            payload = json.dumps({"notes_ue": notes_ue}, ensure_ascii=False)
-            return (
-                "Thought: L'étudiant demande le calcul de sa moyenne pondérée par les crédits LMD.\n"
-                "Action: calcul_moyenne\n"
-                f"Action Input: {payload}"
-            )
-
-        # Détection d'une demande sur le calendrier universitaire
-        if any(k in q_low for k in ("date", "quand", "calendrier", "rentrée", "rentree", "rattrapage", "examen", "soutenance", "inscription", "congé", "conge")):
-            cat = "toutes"
-            for candidate, kws in [
-                ("soutenance", ("soutenance", "mémoire", "memoire")),
-                ("inscription", ("inscription", "pré-inscription", "bachelier")),
-                ("conges", ("congé", "conge", "vacance")),
-                ("examens", ("examen", "rattrapage", "session", "résultat")),
-                ("cours", ("rentrée", "rentree", "début des cours")),
-            ]:
-                if any(w in q_low for w in kws):
-                    cat = candidate
-                    break
-            sem = "S1" if "semestre 1" in q_low or " s1" in q_low else ("S2" if "semestre 2" in q_low or " s2" in q_low else "tous")
-            kw = "rattrapage" if "rattrapage" in q_low else ""
-            payload = json.dumps({"categorie": cat, "semestre": sem, "mot_cle": kw}, ensure_ascii=False)
-            return (
-                "Thought: L'étudiant interroge les dates officielles du calendrier universitaire de l'UFHB.\n"
-                "Action: calendrier_universitaire\n"
-                f"Action Input: {payload}"
-            )
-
-        return (
-            "Thought: Cette demande ne nécessite pas d'appel d'outil de calcul ou de calendrier.\n"
-            "Final Answer: Je peux vous aider à calculer votre moyenne pondérée LMD ou à consulter les dates du calendrier universitaire UFHB."
-        )
+        with urllib.request.urlopen(req, timeout=30.0) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"Erreur HTTP serveur LLM : {resp.status}")
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
 
     @staticmethod
     def _parse_react_step(text: str) -> dict[str, Any]:
@@ -161,14 +160,13 @@ class ReActAgent:
             raw_json = input_m.group(1).strip() if input_m else "{}"
             try:
                 action_input = json.loads(raw_json)
-            except json.JSONDecodeError:
-                action_input = {}
+            except json.JSONDecodeError as exc:
+                return {"type": "invalid_json", "thought": thought, "action": action_name, "error": str(exc)}
             return {"type": "action", "thought": thought, "action": action_name, "action_input": action_input}
 
         return {"type": "final", "thought": thought, "final_answer": text.strip()}
 
     def run(self, query: str) -> dict[str, Any]:
-        """Exécute la boucle ReAct bornée par max_iterations et journalise chaque étape."""
         t0 = time.perf_counter()
         messages = [
             {"role": "system", "content": self._build_system_prompt()},
@@ -180,59 +178,52 @@ class ReActAgent:
         stopped_by_limit = False
 
         for iteration in range(1, self.max_iterations + 1):
-            raw_step = self._call_local_llm(messages)
-            planner_mode = "llm"
-            if not raw_step:
-                raw_step = self._fallback_planner(query, steps_log)
-                planner_mode = "deterministic_fallback"
+            try:
+                raw_step = self._call_llm(messages)
+            except Exception as exc:
+                final_answer = f"Serveur LLM indisponible pour l'agent ReAct ({exc})."
+                steps_log.append({"iteration": iteration, "error": str(exc)})
+                break
 
             parsed = self._parse_react_step(raw_step)
             if parsed["type"] == "final":
                 final_answer = parsed["final_answer"]
-                steps_log.append(
-                    {
-                        "iteration": iteration,
-                        "planner": planner_mode,
-                        "thought": parsed["thought"],
-                        "final_answer": final_answer,
-                    }
-                )
+                steps_log.append({"iteration": iteration, "thought": parsed["thought"], "final_answer": final_answer})
                 break
 
-            action_name = parsed["action"]
-            action_input = parsed["action_input"]
-
-            if action_name not in TOOL_REGISTRY:
-                observation = {"erreur": f"Outil inconnu '{action_name}'. Outils valides : {list(TOOL_REGISTRY.keys())}"}
+            if parsed["type"] == "invalid_json":
+                observation = {"erreur": f"Action Input JSON invalide : {parsed['error']}"}
+                action_name = parsed["action"]
+                action_input = {}
             else:
-                try:
-                    observation = TOOL_REGISTRY[action_name](**action_input)
-                    called_tools.append(action_name)
-                except Exception as exc:
-                    observation = {"erreur": f"Échec exécution outil {action_name} : {exc}"}
+                action_name = parsed["action"]
+                action_input = parsed["action_input"]
+                if action_name not in TOOL_REGISTRY:
+                    observation = {"erreur": f"Outil inconnu '{action_name}'. Valides : {list(TOOL_REGISTRY.keys())}"}
+                else:
+                    try:
+                        observation = TOOL_REGISTRY[action_name](**action_input)
+                        called_tools.append(action_name)
+                    except Exception as exc:
+                        observation = {"erreur": f"Échec exécution outil {action_name} : {exc}"}
 
-            steps_log.append(
-                {
-                    "iteration": iteration,
-                    "planner": planner_mode,
-                    "thought": parsed["thought"],
-                    "action": action_name,
-                    "action_input": action_input,
-                    "observation": observation,
-                }
-            )
+            steps_log.append({
+                "iteration": iteration,
+                "thought": parsed["thought"],
+                "action": action_name,
+                "action_input": action_input,
+                "observation": observation,
+            })
             messages.append({"role": "assistant", "content": raw_step})
             messages.append({"role": "user", "content": f"Observation: {json.dumps(observation, ensure_ascii=False)}"})
         else:
             stopped_by_limit = True
-            final_answer = (
-                "Limite maximale d'itérations atteinte sans convergence. "
-                "Veuillez reformuler votre demande avec des paramètres précis."
-            )
+            final_answer = "Arrêt de sécurité : nombre maximal d'itérations atteint sans réponse finale."
 
         latency_ms = round((time.perf_counter() - t0) * 1000, 2)
         trace_record = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "llm_model": self.llm_model,
             "query": query,
             "max_iterations": self.max_iterations,
             "iterations_used": len(steps_log),
@@ -248,3 +239,54 @@ class ReActAgent:
             f.write(json.dumps(trace_record, ensure_ascii=False) + "\n")
 
         return trace_record
+
+
+def evaluate_agent_on_10_queries(
+    agent: ReActAgent | None = None,
+    out_path: Path = DEFAULT_AGENT_EVAL_OUT,
+) -> dict[str, Any]:
+    """Évalue l'agent ReAct avec un vrai LLM sur 10 phrases en langage naturel et enregistre le taux de réussite."""
+    ag = agent or ReActAgent()
+    results = []
+    success_count = 0
+
+    for case in AGENT_10_NATURAL_BENCHMARK:
+        trace = ag.run(case["query"])
+        tool_ok = (case["expected_tool"] in trace["called_tools"]) and (not trace["stopped_by_limit"])
+        args_ok = False
+        value_ok = True
+
+        for st in trace["steps"]:
+            if st.get("action") == case["expected_tool"] and isinstance(st.get("observation"), dict):
+                obs = st["observation"]
+                if "erreur" not in obs:
+                    args_ok = True
+                    if case["expected_value"] is not None:
+                        value_ok = abs(float(obs.get("moyenne_ponderee", -1)) - float(case["expected_value"])) <= 0.05
+
+        passed = tool_ok and args_ok and value_ok
+        if passed:
+            success_count += 1
+
+        results.append({
+            "id": case["id"],
+            "query": case["query"],
+            "expected_tool": case["expected_tool"],
+            "called_tools": trace["called_tools"],
+            "iterations_used": trace["iterations_used"],
+            "stopped_by_limit": trace["stopped_by_limit"],
+            "passed": passed,
+            "final_answer": trace["final_answer"],
+        })
+
+    summary = {
+        "llm_model": ag.llm_model,
+        "total_scenarios": len(results),
+        "passed_count": success_count,
+        "success_rate_str": f"{success_count}/{len(results)}",
+        "success_rate": round(success_count / len(results), 4),
+        "details": results,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary

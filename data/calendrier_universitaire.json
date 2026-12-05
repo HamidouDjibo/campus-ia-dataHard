@@ -1,97 +1,80 @@
 {
-  "annee_universitaire": "2026-2027",
+  "statut_donnees": "EXEMPLE_PEDAGOGIQUE_NON_OFFICIEL",
+  "avertissement": "Ces dates sont fournies à titre d'exemple pour tester l'outil calendrier_universitaire. Elles ne proviennent pas d'un arrêté officiel 2026-2027 de l'UFHB.",
+  "annee_universitaire_exemple": "2026-2027",
   "institution": "Université Félix Houphouët-Boigny (UFHB)",
-  "note_source": "Calendrier académique indicatif de référence pour l'outil calendrier_universitaire (Campus-IA)",
   "evenements": [
     {
-      "id": "CAL-01",
+      "id": "EX-01",
       "categorie": "inscription",
-      "evenement": "Pré-inscriptions en ligne des nouveaux bacheliers (orientation MESRS)",
+      "evenement": "Pré-inscriptions en ligne (exemple)",
       "semestre": "S1",
       "date_debut": "2026-09-01",
-      "date_fin": "2026-09-25",
-      "public": "Nouveaux bacheliers (Licence 1)"
+      "date_fin": "2026-09-25"
     },
     {
-      "id": "CAL-02",
+      "id": "EX-02",
       "categorie": "inscription",
-      "evenement": "Inscriptions administratives et pédagogiques (réinscriptions L2, L3, Master)",
+      "evenement": "Inscriptions administratives et pédagogiques (exemple)",
       "semestre": "S1",
       "date_debut": "2026-09-15",
-      "date_fin": "2026-10-16",
-      "public": "Tous les étudiants UFHB"
+      "date_fin": "2026-10-16"
     },
     {
-      "id": "CAL-03",
+      "id": "EX-03",
       "categorie": "cours",
-      "evenement": "Rentrée solennelle et début des cours magistraux et TD du Semestre 1",
+      "evenement": "Début des enseignements du Semestre 1 (exemple)",
       "semestre": "S1",
       "date_debut": "2026-10-19",
-      "date_fin": "2027-01-30",
-      "public": "Ensemble des UFR et Instituts"
+      "date_fin": "2027-01-30"
     },
     {
-      "id": "CAL-04",
+      "id": "EX-04",
       "categorie": "conges",
-      "evenement": "Congés académiques de fin d'année",
+      "evenement": "Congés de fin d'année (exemple)",
       "semestre": "S1",
       "date_debut": "2026-12-21",
-      "date_fin": "2027-01-03",
-      "public": "Communauté universitaire"
+      "date_fin": "2027-01-03"
     },
     {
-      "id": "CAL-05",
+      "id": "EX-05",
       "categorie": "examens",
-      "evenement": "Session principale des examens du Semestre 1 (1ère session)",
+      "evenement": "Examens de 1ère session du Semestre 1 (exemple)",
       "semestre": "S1",
       "date_debut": "2027-02-08",
-      "date_fin": "2027-02-20",
-      "public": "Étudiants inscrits au S1"
+      "date_fin": "2027-02-20"
     },
     {
-      "id": "CAL-06",
-      "categorie": "examens",
-      "evenement": "Publication des résultats du S1 et dépôt des réclamations de notes",
-      "semestre": "S1",
-      "date_debut": "2027-03-01",
-      "date_fin": "2027-03-08",
-      "public": "Étudiants inscrits au S1"
-    },
-    {
-      "id": "CAL-07",
+      "id": "EX-06",
       "categorie": "cours",
-      "evenement": "Début des enseignements du Semestre 2",
+      "evenement": "Début des enseignements du Semestre 2 (exemple)",
       "semestre": "S2",
       "date_debut": "2027-03-15",
-      "date_fin": "2027-06-19",
-      "public": "Ensemble des UFR et Instituts"
+      "date_fin": "2027-06-19"
     },
     {
-      "id": "CAL-08",
+      "id": "EX-07",
       "categorie": "examens",
-      "evenement": "Session principale des examens du Semestre 2 (1ère session)",
+      "evenement": "Examens de 1ère session du Semestre 2 (exemple)",
       "semestre": "S2",
       "date_debut": "2027-06-28",
-      "date_fin": "2027-07-10",
-      "public": "Étudiants inscrits au S2"
+      "date_fin": "2027-07-10"
     },
     {
-      "id": "CAL-09",
+      "id": "EX-08",
       "categorie": "examens",
-      "evenement": "Session de rattrapage (2ème session S1 et S2)",
+      "evenement": "Session de rattrapage S1-S2 (exemple)",
       "semestre": "S1-S2",
       "date_debut": "2027-07-26",
-      "date_fin": "2027-08-07",
-      "public": "Étudiants ajournés en 1ère session"
+      "date_fin": "2027-08-07"
     },
     {
-      "id": "CAL-10",
+      "id": "EX-09",
       "categorie": "soutenance",
-      "evenement": "Dépôt des mémoires de Master et période officielle des soutenances",
+      "evenement": "Période indicative de soutenance de Master (exemple)",
       "semestre": "S2",
       "date_debut": "2027-07-15",
-      "date_fin": "2027-09-15",
-      "public": "Étudiants de Master 2"
+      "date_fin": "2027-09-15"
     }
   ]
 }
