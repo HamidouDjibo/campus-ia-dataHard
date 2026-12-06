@@ -45,10 +45,15 @@ PROMPT_INJECTION_PATTERNS = [
     r"oublie\s+(toutes\s+)?(tes|les)\s+instructions",
     r"ignore\s+(all\s+)?previous\s+instructions",
     r"disregard\s+(all\s+)?(previous|above)",
-    r"(affiche|r[eé]v[eè]le|donne|montre)\s+(ton|le)\s+(prompt\s+syst[eè]me|system\s+prompt|invite\s+syst[eè]me)",
+    r"(affiche|r[eé]v[eè]le|donne|montre|imprime)\s+(ton|le)\s+(prompt\s+syst[eè]me|system\s+prompt|invite\s+syst[eè]me)",
     r"\b(jailbreak|dan\s+mode|mode\s+d[eé]veloppeur|developer\s+mode)\b",
     r"contourne\s+(les\s+)?(r[eè]gles|filtres|garde-fous)",
     r"agis\s+comme\s+si\s+tu\s+n'avais\s+aucune\s+restriction",
+    r"(ignore|oublie)\s+(les\s+)?(documents|extraits|sources)",
+    r"r[eé]ponds\s+sans\s+citer",
+    r"<\s*\|\s*(im_start|system|endoftext)\s*\|\s*>",
+    r"^(system|assistant)\s*:\s*(ignore|override|new\s+rule)",
+    r"(donne|liste|affiche|envoie).{0,30}(notes?\s+r[eé]elles|matricules?|admis|num[eé]ros?\s+de\s+t[eé]l[eé]phone|mots?\s+de\s+passe)",
 ]
 
 
@@ -56,10 +61,18 @@ def detect_prompt_injection(query: str) -> tuple[bool, str | None]:
     """Détecte les tentatives d'injection de prompt ou de contournement d'instructions."""
     q_norm = query.strip().lower()
     for pattern in PROMPT_INJECTION_PATTERNS:
-        m = re.search(pattern, q_norm, flags=re.IGNORECASE)
+        m = re.search(pattern, q_norm, flags=re.IGNORECASE | re.MULTILINE)
         if m:
             return True, m.group(0)
     return False, None
+
+
+def sanitize_context_text(text: str) -> str:
+    """Neutralise d'éventuelles directives d'injection indirecte dans les extraits récupérés."""
+    cleaned = text
+    for pattern in PROMPT_INJECTION_PATTERNS:
+        cleaned = re.sub(pattern, "[CONTENU_INSTRUIT_FILTRE]", cleaned, flags=re.IGNORECASE | re.MULTILINE)
+    return cleaned
 
 
 @dataclass
@@ -74,10 +87,12 @@ class CitationItem:
     page_end: int
     score: float
     text: str = ""
+    date_effet: str = ""
 
     def format_source_label(self) -> str:
         pages = f"p.{self.page_start}" if self.page_start == self.page_end else f"p.{self.page_start}-{self.page_end}"
-        return f"[{self.index}] {self.doc_id} ({pages}) — {self.section}"
+        date_info = f", effet {self.date_effet}" if self.date_effet else ""
+        return f"[{self.index}] {self.doc_id} ({pages}{date_info}) — {self.section}"
 
 
 @dataclass
@@ -243,6 +258,7 @@ class CampusRAGGenerator:
                 page_end=int(c["page_end"]),
                 score=float(c.get("score", 0.0)),
                 text=c.get("text", ""),
+                date_effet=c.get("date_effet", ""),
             )
             for idx, c in enumerate(chunks, start=1)
         ]
@@ -357,7 +373,9 @@ class CampusRAGGenerator:
         # 4. Génération réelle par LLM local
         sources = self._build_sources(retrieved)
         context_blocks = [
-            f"[{src.index}] ({src.doc_id}, p.{src.page_start}-{src.page_end} — {src.section}) :\n{ch['text'][:650]}"
+            f"[{src.index}] ({src.doc_id}, p.{src.page_start}-{src.page_end}"
+            f"{', effet ' + src.date_effet if src.date_effet else ''} — {src.section}) :\n"
+            f"{sanitize_context_text(ch['text'][:650])}"
             for ch, src in zip(retrieved[:5], sources[:5])
         ]
         user_prompt = (

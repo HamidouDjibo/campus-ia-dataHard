@@ -106,7 +106,9 @@ class ReActAgent:
             "Tu es l'agent Campus-IA de l'Université Félix Houphouët-Boigny (UFHB).\n"
             "Tu as STRICTEMENT INTERDICTION de calculer une moyenne de tête ou de citer une date de mémoire.\n"
             "Pour toute question sur des notes/crédits, appelle l'outil `calcul_moyenne`.\n"
-            "Pour toute question sur des dates/périodes universitaires, appelle l'outil `calendrier_universitaire`.\n"
+            "Pour toute question sur des dates/périodes universitaires (inscriptions, cours, congés, examens, "
+            "session de rattrapage, soutenances de Master), appelle OBLIGATOIREMENT l'outil `calendrier_universitaire` "
+            "(en cas de doute sur la catégorie, utilise `categorie='toutes'` et `semestre='tous'`).\n"
             "Après réception du résultat de l'outil, rédige une réponse claire en français en rappelant "
             "les limites réglementaires ou le caractère d'exemple pédagogique des dates."
         )

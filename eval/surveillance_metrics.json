@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-06T12:25:36.820168+00:00",
+  "predictor_used": "tfidf_logreg_fallback",
+  "baseline_total_questions": 252,
+  "drift_sample_size": 20,
+  "baseline_counts": {
+    "INSCRIPTION": 33,
+    "CURSUS_LMD": 33,
+    "STAGE_MEMOIRE": 31,
+    "DOCUMENTS": 28,
+    "VIE_ETUDIANTE": 30,
+    "EXAMENS": 35,
+    "RECLAMATION": 28,
+    "HORS_PERIMETRE": 34
+  },
+  "drift_predicted_counts": {
+    "EXAMENS": 5,
+    "RECLAMATION": 6,
+    "DOCUMENTS": 2,
+    "INSCRIPTION": 2,
+    "CURSUS_LMD": 2,
+    "STAGE_MEMOIRE": 1,
+    "HORS_PERIMETRE": 2
+  },
+  "psi": {
+    "psi_total": 1.1894,
+    "severity": "DERIVE_CRITIQUE",
+    "per_intent": {
+      "CURSUS_LMD": {
+        "baseline_pct": 13.1,
+        "current_pct": 10.0,
+        "psi_contrib": 0.0083
+      },
+      "DOCUMENTS": {
+        "baseline_pct": 11.11,
+        "current_pct": 10.0,
+        "psi_contrib": 0.0012
+      },
+      "EXAMENS": {
+        "baseline_pct": 13.89,
+        "current_pct": 25.0,
+        "psi_contrib": 0.0653
+      },
+      "HORS_PERIMETRE": {
+        "baseline_pct": 13.49,
+        "current_pct": 10.0,
+        "psi_contrib": 0.0105
+      },
+      "INSCRIPTION": {
+        "baseline_pct": 13.1,
+        "current_pct": 10.0,
+        "psi_contrib": 0.0083
+      },
+      "RECLAMATION": {
+        "baseline_pct": 11.11,
+        "current_pct": 30.0,
+        "psi_contrib": 0.1876
+      },
+      "STAGE_MEMOIRE": {
+        "baseline_pct": 12.3,
+        "current_pct": 5.0,
+        "psi_contrib": 0.0657
+      },
+      "VIE_ETUDIANTE": {
+        "baseline_pct": 11.9,
+        "current_pct": 0.0,
+        "psi_contrib": 0.8424
+      }
+    }
+  },
+  "operational_kpis": {
+    "total_requests": 0,
+    "refusal_rate": 0.0,
+    "injection_block_rate": 0.0,
+    "median_latency_ms": 0.0,
+    "p95_latency_ms": 0.0,
+    "intent_distribution": {},
+    "status_distribution": {}
+  }
+}

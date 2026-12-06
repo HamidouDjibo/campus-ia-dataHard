@@ -39,7 +39,8 @@ TOOLS_JSON_SCHEMA: list[dict[str, Any]] = [
         "function": {
             "name": "calendrier_universitaire",
             "description": (
-                "Consulte le calendrier universitaire d'exemple (données indicatives de démonstration) "
+                "Consulte le calendrier universitaire d'exemple (données indicatives de démonstration : "
+                "inscriptions, début des cours, congés, examens, session de rattrapage et soutenances de Master) "
                 "par catégorie (inscription, cours, conges, examens, soutenance), semestre ou mot-clé."
             ),
             "parameters": {
@@ -114,7 +115,8 @@ def calendrier_universitaire(
     for ev in events:
         if categorie and categorie != "toutes" and ev.get("categorie") != categorie:
             continue
-        if semestre and semestre != "tous" and ev.get("semestre") != semestre:
+        ev_sem = ev.get("semestre", "")
+        if semestre and semestre != "tous" and ev_sem != semestre and semestre not in ev_sem.split("-"):
             continue
         if kw and kw not in ev.get("evenement", "").lower():
             continue

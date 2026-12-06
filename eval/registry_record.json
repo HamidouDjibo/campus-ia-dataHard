@@ -1,0 +1,19 @@
+{
+  "registered_at_utc": "2026-12-06T12:28:38.974117+00:00",
+  "intent_classifier_model": "camembert-base",
+  "intent_test_f1_macro": 0.8721,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "chunks_sha256": "49188888e99e99cd5bb1256ed109e298a88c47e920e1915589eef9f97b76aba4",
+  "num_chunks": 83,
+  "rrf_k": 20,
+  "bm25_weight": 0.6,
+  "dense_weight": 0.4,
+  "hybrid_recall_at_5": 0.95,
+  "hybrid_mrr": 0.7372,
+  "system_prompt_sha256": "02f3d370405d64ea",
+  "system_prompt_version": "v2.1-cited-sanitized",
+  "mlflow_run_id": "e990774f4edb4610abd0746b7710f119",
+  "model_uri": "models:/m-7c9d8fdff4af45728ff4d9289da0fff0",
+  "registered_model_name": "campus-ia-rag-config",
+  "registered_model_version": "1"
+}

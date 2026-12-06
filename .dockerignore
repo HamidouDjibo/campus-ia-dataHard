@@ -1,0 +1,9 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/
+logs/
+models/
+Projet_Fil_Rouge_Campus-IA_M2_DS-IA_UFHB.pdf

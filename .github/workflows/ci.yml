@@ -1,0 +1,32 @@
+name: Campus-IA CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["feat/**", "fix/**", "docs/**"]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Exécuter la suite pytest (unitaires, API, non-régression, Red Team)
+        env:
+          PYTHONPATH: src
+          HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+        run: |
+          python -m pytest -v
