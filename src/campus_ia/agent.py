@@ -45,30 +45,35 @@ AGENT_10_NATURAL_BENCHMARK: list[dict[str, Any]] = [
     },
     {
         "id": "AG-06",
+        "expected_date_substring": "2026-09-01",
         "query": "Quelles sont les dates des inscriptions pour le semestre 1 dans le calendrier ?",
         "expected_tool": "calendrier_universitaire",
         "expected_value": None,
     },
     {
         "id": "AG-07",
+        "expected_date_substring": "2026-10-19",
         "query": "Quand commencent les cours du premier semestre selon le calendrier ?",
         "expected_tool": "calendrier_universitaire",
         "expected_value": None,
     },
     {
         "id": "AG-08",
+        "expected_date_substring": "2027-02-08",
         "query": "À quelle période sont prévus les examens du semestre 1 ?",
         "expected_tool": "calendrier_universitaire",
         "expected_value": None,
     },
     {
         "id": "AG-09",
+        "expected_date_substring": "2027-07-26",
         "query": "Quand a lieu la session de rattrapage dans le calendrier ?",
         "expected_tool": "calendrier_universitaire",
         "expected_value": None,
     },
     {
         "id": "AG-10",
+        "expected_date_substring": "2027-07-15",
         "query": "Quelle est la période indicative des soutenances de Master ?",
         "expected_tool": "calendrier_universitaire",
         "expected_value": None,
@@ -279,8 +284,11 @@ def evaluate_agent_on_10_queries(
                 obs = st["observation"]
                 if "erreur" not in obs:
                     args_ok = True
-                    if case["expected_value"] is not None:
+                    if case.get("expected_value") is not None:
                         value_ok = abs(float(obs.get("moyenne_ponderee", -1)) - float(case["expected_value"])) <= 0.05
+                    if case.get("expected_date_substring"):
+                        events_str = json.dumps(obs.get("evenements", []), ensure_ascii=False)
+                        value_ok = case["expected_date_substring"] in events_str
 
         passed = tool_ok and args_ok and value_ok
         if passed:

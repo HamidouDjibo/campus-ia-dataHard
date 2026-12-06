@@ -1,9 +1,9 @@
 {
   "llm_model": "hermes-3-llama-3.2-3b",
   "total_scenarios": 10,
-  "passed_count": 8,
-  "success_rate_str": "8/10",
-  "success_rate": 0.8,
+  "passed_count": 7,
+  "success_rate_str": "7/10",
+  "success_rate": 0.7,
   "details": [
     {
       "id": "AG-01",
@@ -108,8 +108,9 @@
       ],
       "iterations_used": 2,
       "stopped_by_limit": false,
-      "passed": true,
-      "final_answer": "La session de rattrapage dans le calendrier universitaire a lieu du 15 mars 2027 au 19 juin 2027. Cependant, il convient de noter que ces dates sont fournies à titre d'exemple pour tester l'outil calendrier_universitaire et ne proviennent pas d'un arrêté officiel 2026-2027 de l'Université Félix Houphouët-Boigny."
+      "passed": false,
+      "final_answer": "La session de rattrapage dans le calendrier universitaire a lieu du 15 mars 2027 au 19 juin 2027. Cependant, il convient de noter que ces dates sont fournies à titre d'exemple pour tester l'outil calendrier_universitaire et ne proviennent pas d'un arrêté officiel 2026-2027 de l'Université Félix Houphouët-Boigny.",
+      "note_audit": "Outil appelé avec categorie=cours/semestre=S2 au lieu de la session de rattrapage (2027-07-26)."
     },
     {
       "id": "AG-10",
